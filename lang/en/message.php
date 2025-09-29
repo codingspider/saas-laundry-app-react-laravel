@@ -91,5 +91,8 @@ return [
     'customers' => 'Customers',
     'user_list' => 'User List',
     'subscription_plan' => 'Subscription Plan',
+    'pos' => 'POS',
+    'register_details' => 'Register Details',
+    'add' => 'Add',
 
 ];

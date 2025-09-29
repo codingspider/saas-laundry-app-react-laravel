@@ -32,7 +32,7 @@ import {
 } from '@chakra-ui/react';
 import { useTranslation } from 'react-i18next';
 import SaveOrder from '../order/SaveOrder';
-import { USER_LIST_PATH } from '../../router';
+import { USER_LIST } from '../../router';
 
 const SidebarContent = ({ onClose, ...rest }) => {
   const { t } = useTranslation();
@@ -96,7 +96,7 @@ const SidebarContent = ({ onClose, ...rest }) => {
       />
       <Collapse in={open.user || location.pathname.startsWith('/super/admin/user/list')} animateOpacity>
         <Box ml="8" mt="1"  borderRadius="md">
-          <NavLink to={USER_LIST_PATH}         icon={null} activeBg={activeBg} activeColor={activeColor} hoverBg={hoverBg} active={isActive(USER_LIST_PATH)}         label={t('user_list')} small />
+          <NavLink to={USER_LIST}         icon={null} activeBg={activeBg} activeColor={activeColor} hoverBg={hoverBg} active={isActive(USER_LIST)}         label={t('user_list')} small />
           <NavLink to="/super/admin/expense"         icon={null} activeBg={activeBg} activeColor={activeColor} hoverBg={hoverBg} active={isActive('/super/admin/expense')}         label={t('staff_list')} small />
           <NavLink to="/super/admin/expense/create"  icon={null} activeBg={activeBg} activeColor={activeColor} hoverBg={hoverBg} active={isActive('/super/admin/expense/create')}  label={t('add_staff')}  small />
         </Box>

@@ -93,7 +93,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::2JULLPZw96AbRWL4',
+            '_route' => 'generated::87VI6qI3RlQxHIbr',
           ),
           1 => NULL,
           2 => 
@@ -112,7 +112,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::u9xxgrbSz9eu1ehh',
+            '_route' => 'generated::bgDZ7U6sq8LTWYFs',
           ),
           1 => NULL,
           2 => 
@@ -131,7 +131,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::d53iKbytEzRo28zP',
+            '_route' => 'generated::EWhgxZFzrmQPXcMx',
           ),
           1 => NULL,
           2 => 
@@ -150,7 +150,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::LFHgXlYLVv1JC8a2',
+            '_route' => 'generated::edHJJ2Yzv1qHJPDe',
           ),
           1 => NULL,
           2 => 
@@ -169,46 +169,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::hoUsD5fjTz9xZsg4',
-          ),
-          1 => NULL,
-          2 => 
-          array (
-            'GET' => 0,
-            'HEAD' => 1,
-          ),
-          3 => NULL,
-          4 => false,
-          5 => false,
-          6 => NULL,
-        ),
-      ),
-      '/api/superadmin/user/store' => 
-      array (
-        0 => 
-        array (
-          0 => 
-          array (
-            '_route' => 'generated::0gTZS1V1bzQ2D1ah',
-          ),
-          1 => NULL,
-          2 => 
-          array (
-            'POST' => 0,
-          ),
-          3 => NULL,
-          4 => false,
-          5 => false,
-          6 => NULL,
-        ),
-      ),
-      '/api/superadmin/plans' => 
-      array (
-        0 => 
-        array (
-          0 => 
-          array (
-            '_route' => 'plans.index',
+            '_route' => 'users.index',
           ),
           1 => NULL,
           2 => 
@@ -225,7 +186,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'plans.store',
+            '_route' => 'users.store',
           ),
           1 => NULL,
           2 => 
@@ -238,13 +199,13 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      '/api/superadmin/plans/create' => 
+      '/api/superadmin/users/create' => 
       array (
         0 => 
         array (
           0 => 
           array (
-            '_route' => 'plans.create',
+            '_route' => 'users.create',
           ),
           1 => NULL,
           2 => 
@@ -264,7 +225,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::5zPSE3rOPSPyVsX5',
+            '_route' => 'generated::OGwb9ogAEtW5sCw9',
           ),
           1 => NULL,
           2 => 
@@ -284,7 +245,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::4gdHwbRkUbbKThiJ',
+            '_route' => 'generated::g5DVP0TbZPx8Tigq',
           ),
           1 => NULL,
           2 => 
@@ -301,7 +262,7 @@ app('router')->setCompiledRoutes(
     ),
     2 => 
     array (
-      0 => '{^(?|/api/superadmin/plans/([^/]++)(?|(*:40)|/edit(*:52)|(*:59))|/(.*)(*:72)|/storage/(.*)(*:92))/?$}sDu',
+      0 => '{^(?|/api/superadmin/users/([^/]++)(?|(*:40)|/edit(*:52)|(*:59))|/(.*)(*:72)|/storage/(.*)(*:92))/?$}sDu',
     ),
     3 => 
     array (
@@ -311,11 +272,11 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'plans.show',
+            '_route' => 'users.show',
           ),
           1 => 
           array (
-            0 => 'plan',
+            0 => 'user',
           ),
           2 => 
           array (
@@ -334,11 +295,11 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'plans.edit',
+            '_route' => 'users.edit',
           ),
           1 => 
           array (
-            0 => 'plan',
+            0 => 'user',
           ),
           2 => 
           array (
@@ -357,11 +318,11 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'plans.update',
+            '_route' => 'users.update',
           ),
           1 => 
           array (
-            0 => 'plan',
+            0 => 'user',
           ),
           2 => 
           array (
@@ -377,11 +338,11 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'plans.destroy',
+            '_route' => 'users.destroy',
           ),
           1 => 
           array (
-            0 => 'plan',
+            0 => 'user',
           ),
           2 => 
           array (
@@ -399,7 +360,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::land9796xWZCCqgx',
+            '_route' => 'generated::opqASNv8FEJ1Rlts',
           ),
           1 => 
           array (
@@ -609,7 +570,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::2JULLPZw96AbRWL4' => 
+    'generated::87VI6qI3RlQxHIbr' => 
     array (
       'methods' => 
       array (
@@ -629,7 +590,7 @@ app('router')->setCompiledRoutes(
         'where' => 
         array (
         ),
-        'as' => 'generated::2JULLPZw96AbRWL4',
+        'as' => 'generated::87VI6qI3RlQxHIbr',
       ),
       'fallback' => false,
       'defaults' => 
@@ -645,7 +606,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::u9xxgrbSz9eu1ehh' => 
+    'generated::bgDZ7U6sq8LTWYFs' => 
     array (
       'methods' => 
       array (
@@ -665,7 +626,7 @@ app('router')->setCompiledRoutes(
         'where' => 
         array (
         ),
-        'as' => 'generated::u9xxgrbSz9eu1ehh',
+        'as' => 'generated::bgDZ7U6sq8LTWYFs',
       ),
       'fallback' => false,
       'defaults' => 
@@ -681,7 +642,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::d53iKbytEzRo28zP' => 
+    'generated::EWhgxZFzrmQPXcMx' => 
     array (
       'methods' => 
       array (
@@ -701,7 +662,7 @@ app('router')->setCompiledRoutes(
         'where' => 
         array (
         ),
-        'as' => 'generated::d53iKbytEzRo28zP',
+        'as' => 'generated::EWhgxZFzrmQPXcMx',
       ),
       'fallback' => false,
       'defaults' => 
@@ -717,7 +678,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::LFHgXlYLVv1JC8a2' => 
+    'generated::edHJJ2Yzv1qHJPDe' => 
     array (
       'methods' => 
       array (
@@ -737,7 +698,7 @@ app('router')->setCompiledRoutes(
         'where' => 
         array (
         ),
-        'as' => 'generated::LFHgXlYLVv1JC8a2',
+        'as' => 'generated::edHJJ2Yzv1qHJPDe',
       ),
       'fallback' => false,
       'defaults' => 
@@ -753,7 +714,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::hoUsD5fjTz9xZsg4' => 
+    'users.index' => 
     array (
       'methods' => 
       array (
@@ -768,6 +729,7 @@ app('router')->setCompiledRoutes(
           0 => 'api',
           1 => 'auth:sanctum',
         ),
+        'as' => 'users.index',
         'uses' => 'App\\Http\\Controllers\\API\\UserController@index',
         'controller' => 'App\\Http\\Controllers\\API\\UserController@index',
         'namespace' => NULL,
@@ -775,7 +737,6 @@ app('router')->setCompiledRoutes(
         'where' => 
         array (
         ),
-        'as' => 'generated::hoUsD5fjTz9xZsg4',
       ),
       'fallback' => false,
       'defaults' => 
@@ -791,13 +752,14 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::0gTZS1V1bzQ2D1ah' => 
+    'users.create' => 
     array (
       'methods' => 
       array (
-        0 => 'POST',
+        0 => 'GET',
+        1 => 'HEAD',
       ),
-      'uri' => 'api/superadmin/user/store',
+      'uri' => 'api/superadmin/users/create',
       'action' => 
       array (
         'middleware' => 
@@ -805,6 +767,44 @@ app('router')->setCompiledRoutes(
           0 => 'api',
           1 => 'auth:sanctum',
         ),
+        'as' => 'users.create',
+        'uses' => 'App\\Http\\Controllers\\API\\UserController@create',
+        'controller' => 'App\\Http\\Controllers\\API\\UserController@create',
+        'namespace' => NULL,
+        'prefix' => 'api/superadmin',
+        'where' => 
+        array (
+        ),
+      ),
+      'fallback' => false,
+      'defaults' => 
+      array (
+      ),
+      'wheres' => 
+      array (
+      ),
+      'bindingFields' => 
+      array (
+      ),
+      'lockSeconds' => NULL,
+      'waitSeconds' => NULL,
+      'withTrashed' => false,
+    ),
+    'users.store' => 
+    array (
+      'methods' => 
+      array (
+        0 => 'POST',
+      ),
+      'uri' => 'api/superadmin/users',
+      'action' => 
+      array (
+        'middleware' => 
+        array (
+          0 => 'api',
+          1 => 'auth:sanctum',
+        ),
+        'as' => 'users.store',
         'uses' => 'App\\Http\\Controllers\\API\\UserController@store',
         'controller' => 'App\\Http\\Controllers\\API\\UserController@store',
         'namespace' => NULL,
@@ -812,7 +812,6 @@ app('router')->setCompiledRoutes(
         'where' => 
         array (
         ),
-        'as' => 'generated::0gTZS1V1bzQ2D1ah',
       ),
       'fallback' => false,
       'defaults' => 
@@ -828,14 +827,14 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'plans.index' => 
+    'users.show' => 
     array (
       'methods' => 
       array (
         0 => 'GET',
         1 => 'HEAD',
       ),
-      'uri' => 'api/superadmin/plans',
+      'uri' => 'api/superadmin/users/{user}',
       'action' => 
       array (
         'middleware' => 
@@ -843,9 +842,9 @@ app('router')->setCompiledRoutes(
           0 => 'api',
           1 => 'auth:sanctum',
         ),
-        'as' => 'plans.index',
-        'uses' => 'App\\Http\\Controllers\\API\\PLanController@index',
-        'controller' => 'App\\Http\\Controllers\\API\\PLanController@index',
+        'as' => 'users.show',
+        'uses' => 'App\\Http\\Controllers\\API\\UserController@show',
+        'controller' => 'App\\Http\\Controllers\\API\\UserController@show',
         'namespace' => NULL,
         'prefix' => 'api/superadmin',
         'where' => 
@@ -866,14 +865,14 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'plans.create' => 
+    'users.edit' => 
     array (
       'methods' => 
       array (
         0 => 'GET',
         1 => 'HEAD',
       ),
-      'uri' => 'api/superadmin/plans/create',
+      'uri' => 'api/superadmin/users/{user}/edit',
       'action' => 
       array (
         'middleware' => 
@@ -881,9 +880,9 @@ app('router')->setCompiledRoutes(
           0 => 'api',
           1 => 'auth:sanctum',
         ),
-        'as' => 'plans.create',
-        'uses' => 'App\\Http\\Controllers\\API\\PLanController@create',
-        'controller' => 'App\\Http\\Controllers\\API\\PLanController@create',
+        'as' => 'users.edit',
+        'uses' => 'App\\Http\\Controllers\\API\\UserController@edit',
+        'controller' => 'App\\Http\\Controllers\\API\\UserController@edit',
         'namespace' => NULL,
         'prefix' => 'api/superadmin',
         'where' => 
@@ -904,127 +903,14 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'plans.store' => 
-    array (
-      'methods' => 
-      array (
-        0 => 'POST',
-      ),
-      'uri' => 'api/superadmin/plans',
-      'action' => 
-      array (
-        'middleware' => 
-        array (
-          0 => 'api',
-          1 => 'auth:sanctum',
-        ),
-        'as' => 'plans.store',
-        'uses' => 'App\\Http\\Controllers\\API\\PLanController@store',
-        'controller' => 'App\\Http\\Controllers\\API\\PLanController@store',
-        'namespace' => NULL,
-        'prefix' => 'api/superadmin',
-        'where' => 
-        array (
-        ),
-      ),
-      'fallback' => false,
-      'defaults' => 
-      array (
-      ),
-      'wheres' => 
-      array (
-      ),
-      'bindingFields' => 
-      array (
-      ),
-      'lockSeconds' => NULL,
-      'waitSeconds' => NULL,
-      'withTrashed' => false,
-    ),
-    'plans.show' => 
-    array (
-      'methods' => 
-      array (
-        0 => 'GET',
-        1 => 'HEAD',
-      ),
-      'uri' => 'api/superadmin/plans/{plan}',
-      'action' => 
-      array (
-        'middleware' => 
-        array (
-          0 => 'api',
-          1 => 'auth:sanctum',
-        ),
-        'as' => 'plans.show',
-        'uses' => 'App\\Http\\Controllers\\API\\PLanController@show',
-        'controller' => 'App\\Http\\Controllers\\API\\PLanController@show',
-        'namespace' => NULL,
-        'prefix' => 'api/superadmin',
-        'where' => 
-        array (
-        ),
-      ),
-      'fallback' => false,
-      'defaults' => 
-      array (
-      ),
-      'wheres' => 
-      array (
-      ),
-      'bindingFields' => 
-      array (
-      ),
-      'lockSeconds' => NULL,
-      'waitSeconds' => NULL,
-      'withTrashed' => false,
-    ),
-    'plans.edit' => 
-    array (
-      'methods' => 
-      array (
-        0 => 'GET',
-        1 => 'HEAD',
-      ),
-      'uri' => 'api/superadmin/plans/{plan}/edit',
-      'action' => 
-      array (
-        'middleware' => 
-        array (
-          0 => 'api',
-          1 => 'auth:sanctum',
-        ),
-        'as' => 'plans.edit',
-        'uses' => 'App\\Http\\Controllers\\API\\PLanController@edit',
-        'controller' => 'App\\Http\\Controllers\\API\\PLanController@edit',
-        'namespace' => NULL,
-        'prefix' => 'api/superadmin',
-        'where' => 
-        array (
-        ),
-      ),
-      'fallback' => false,
-      'defaults' => 
-      array (
-      ),
-      'wheres' => 
-      array (
-      ),
-      'bindingFields' => 
-      array (
-      ),
-      'lockSeconds' => NULL,
-      'waitSeconds' => NULL,
-      'withTrashed' => false,
-    ),
-    'plans.update' => 
+    'users.update' => 
     array (
       'methods' => 
       array (
         0 => 'PUT',
         1 => 'PATCH',
       ),
-      'uri' => 'api/superadmin/plans/{plan}',
+      'uri' => 'api/superadmin/users/{user}',
       'action' => 
       array (
         'middleware' => 
@@ -1032,9 +918,9 @@ app('router')->setCompiledRoutes(
           0 => 'api',
           1 => 'auth:sanctum',
         ),
-        'as' => 'plans.update',
-        'uses' => 'App\\Http\\Controllers\\API\\PLanController@update',
-        'controller' => 'App\\Http\\Controllers\\API\\PLanController@update',
+        'as' => 'users.update',
+        'uses' => 'App\\Http\\Controllers\\API\\UserController@update',
+        'controller' => 'App\\Http\\Controllers\\API\\UserController@update',
         'namespace' => NULL,
         'prefix' => 'api/superadmin',
         'where' => 
@@ -1055,13 +941,13 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'plans.destroy' => 
+    'users.destroy' => 
     array (
       'methods' => 
       array (
         0 => 'DELETE',
       ),
-      'uri' => 'api/superadmin/plans/{plan}',
+      'uri' => 'api/superadmin/users/{user}',
       'action' => 
       array (
         'middleware' => 
@@ -1069,9 +955,9 @@ app('router')->setCompiledRoutes(
           0 => 'api',
           1 => 'auth:sanctum',
         ),
-        'as' => 'plans.destroy',
-        'uses' => 'App\\Http\\Controllers\\API\\PLanController@destroy',
-        'controller' => 'App\\Http\\Controllers\\API\\PLanController@destroy',
+        'as' => 'users.destroy',
+        'uses' => 'App\\Http\\Controllers\\API\\UserController@destroy',
+        'controller' => 'App\\Http\\Controllers\\API\\UserController@destroy',
         'namespace' => NULL,
         'prefix' => 'api/superadmin',
         'where' => 
@@ -1092,7 +978,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::5zPSE3rOPSPyVsX5' => 
+    'generated::OGwb9ogAEtW5sCw9' => 
     array (
       'methods' => 
       array (
@@ -1128,7 +1014,7 @@ app('router')->setCompiledRoutes(
         'where' => 
         array (
         ),
-        'as' => 'generated::5zPSE3rOPSPyVsX5',
+        'as' => 'generated::OGwb9ogAEtW5sCw9',
       ),
       'fallback' => false,
       'defaults' => 
@@ -1144,7 +1030,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::4gdHwbRkUbbKThiJ' => 
+    'generated::g5DVP0TbZPx8Tigq' => 
     array (
       'methods' => 
       array (
@@ -1173,7 +1059,7 @@ app('router')->setCompiledRoutes(
                         \'exception\' => $exception,
                     ]), status: $exception ? 500 : 200);
                 }";s:5:"scope";s:54:"Illuminate\\Foundation\\Configuration\\ApplicationBuilder";s:4:"this";N;s:4:"self";s:32:"00000000000005420000000000000000";}}',
-        'as' => 'generated::4gdHwbRkUbbKThiJ',
+        'as' => 'generated::g5DVP0TbZPx8Tigq',
       ),
       'fallback' => false,
       'defaults' => 
@@ -1189,7 +1075,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::land9796xWZCCqgx' => 
+    'generated::opqASNv8FEJ1Rlts' => 
     array (
       'methods' => 
       array (
@@ -1205,13 +1091,13 @@ app('router')->setCompiledRoutes(
         ),
         'uses' => 'O:55:"Laravel\\SerializableClosure\\UnsignedSerializableClosure":1:{s:12:"serializable";O:46:"Laravel\\SerializableClosure\\Serializers\\Native":5:{s:3:"use";a:0:{}s:8:"function";s:44:"function () {
     return \\view(\'welcome\');
-}";s:5:"scope";s:37:"Illuminate\\Routing\\RouteFileRegistrar";s:4:"this";N;s:4:"self";s:32:"00000000000007fe0000000000000000";}}',
+}";s:5:"scope";s:37:"Illuminate\\Routing\\RouteFileRegistrar";s:4:"this";N;s:4:"self";s:32:"00000000000007fc0000000000000000";}}',
         'namespace' => NULL,
         'prefix' => '',
         'where' => 
         array (
         ),
-        'as' => 'generated::land9796xWZCCqgx',
+        'as' => 'generated::opqASNv8FEJ1Rlts',
       ),
       'fallback' => false,
       'defaults' => 
@@ -1244,7 +1130,7 @@ app('router')->setCompiledRoutes(
                         $config,
                         $isProduction
                     ))($request, $path);
-                }";s:5:"scope";s:47:"Illuminate\\Filesystem\\FilesystemServiceProvider";s:4:"this";N;s:4:"self";s:32:"00000000000008000000000000000000";}}',
+                }";s:5:"scope";s:47:"Illuminate\\Filesystem\\FilesystemServiceProvider";s:4:"this";N;s:4:"self";s:32:"00000000000007fe0000000000000000";}}',
         'as' => 'storage.local',
       ),
       'fallback' => false,

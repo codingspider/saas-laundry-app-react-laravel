@@ -118,7 +118,7 @@
     'name' => 'Laravel',
     'env' => 'local',
     'debug' => true,
-    'url' => 'http://192.168.0.105:8000',
+    'url' => 'http://127.0.0.1:8000',
     'frontend_url' => 'http://localhost:3000',
     'asset_url' => NULL,
     'timezone' => 'UTC',
@@ -470,7 +470,7 @@
       array (
         'driver' => 'local',
         'root' => 'C:\\laragon\\www\\laundry-saas-app\\storage\\app/public',
-        'url' => 'http://192.168.0.105:8000/storage',
+        'url' => 'http://127.0.0.1:8000/storage',
         'visibility' => 'public',
         'throw' => false,
         'report' => false,
@@ -607,7 +607,7 @@
         'username' => 'b4ec5729691f06',
         'password' => '2a4b1edc203587',
         'timeout' => NULL,
-        'local_domain' => '192.168.0.105',
+        'local_domain' => '127.0.0.1',
       ),
       'ses' => 
       array (
@@ -763,7 +763,7 @@
       2 => '127.0.0.1',
       3 => '127.0.0.1:8000',
       4 => '::1',
-      5 => '192.168.0.105:8000',
+      5 => '127.0.0.1:8000',
     ),
     'guard' => 
     array (
@@ -786,7 +786,7 @@
 
     <aside>As you scroll, you\'ll see code examples for working with the API in different programming languages in the dark area to the right (or as part of the content on mobile).
     You can switch the language used with the tabs at the top right (or from the nav menu at the top left on mobile).</aside>',
-    'base_url' => 'http://192.168.0.105:8000',
+    'base_url' => 'http://127.0.0.1:8000',
     'routes' => 
     array (
       0 => 

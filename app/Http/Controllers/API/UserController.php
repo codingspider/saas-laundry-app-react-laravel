@@ -22,7 +22,7 @@ class UserController extends BaseController
                 $query->where('name', 'like', "%{$search}%")->orWhere('email', 'like', "%{$search}%");
             }
 
-            $data = $query->paginate(10);
+            $data = $query->whereNotIn('role', ['superadmin', 'admin'])->paginate(10);
             return $this->sendResponse($data, 'User retrived successfully.');
 
         } catch (\Exception $e) {
@@ -111,10 +111,9 @@ class UserController extends BaseController
         }
     }
 
-    public function delete($id)
+    public function destroy(User $user)
     {
         try {
-            $user = User::find($id);
             if (!$user) {
                 return $this->sendError('User not found.', 404);
             }

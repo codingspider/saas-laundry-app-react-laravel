@@ -25,12 +25,13 @@ import {
   FiChevronDown,
 } from 'react-icons/fi';
 import { logoutUser } from '../../services/authService';
-
+import { useTranslation } from 'react-i18next';
 import { LanguageContext } from '../../LanguageProvider';
 
 
 const TopNav = ({ onOpen, ...rest }) => {
   const { lang, changeLanguage } = useContext(LanguageContext);
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const handleLogout = async () => {
     await logoutUser(navigate);
@@ -64,16 +65,30 @@ const TopNav = ({ onOpen, ...rest }) => {
           display={{ base: 'none', md: 'inline-flex' }}
           px={4}
           py={2}
+          whiteSpace="normal"
           textAlign="center"
         >
-          POS
+          {t('register_details')}
         </Button>
+        
+        <Button
+          colorScheme="teal"
+          as={ReactRouterLink}
+          to="/home"
+          display={{ base: 'none', md: 'inline-flex' }}
+          px={2}
+          py={2}
+          textAlign="center"
+        >
+          {t('pos')}
+        </Button>
+
         <Select value={lang} mr={3} display={{ base: 'none', md: 'block' }}  onChange={(e) => changeLanguage(e.target.value)}>
           <option value="en">English</option>
           <option value="bn">বাংলা</option>
         </Select>
 
-        <IconButton size="lg" variant="ghost"w="40px" h="40px" icon={<FcGlobe />} />
+        <IconButton display={{ base: 'none', md: 'block' }} size="lg" variant="ghost"w="40px" h="40px" icon={<FcGlobe />} />
         <Menu>
           <MenuButton>
             <HStack>
