@@ -18,6 +18,7 @@ Route::controller(RegisterController::class)->group(function(){
 Route::middleware(['auth:sanctum'])->prefix('superadmin')->group(function () {
     // Add more super admin routes here
     Route::resource('users', UserController::class);
+    Route::resource('plans', PlanController::class);
 });
 
 
