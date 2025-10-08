@@ -26,6 +26,7 @@ import api from "../../axios";
 import { DASHBOARD_PATH, OWNER_LIST, OWNER_LIST_PATH } from "../../router";
 import { Link as ReactRouterLink } from "react-router-dom";
 import { useParams } from "react-router-dom";
+import { Controller } from "react-hook-form";
 
 const Edit = () => {
     const { register, handleSubmit, reset, setValue, control } = useForm();

@@ -75,7 +75,7 @@ const Create = () => {
     const getPlan = async () => {
         const res = await api.get(`superadmin/get/plans`);
         setPlan(res.data.data);
-    }
+    };
 
     useEffect(() => {
         getPlan();
@@ -142,7 +142,6 @@ const Create = () => {
                                         placeholder={t("first_name")}
                                     />
                                 </FormControl>
-                            
 
                                 <FormControl isRequired>
                                     <FormLabel>{t("last_name")}</FormLabel>
@@ -188,7 +187,7 @@ const Create = () => {
                                             required: true,
                                         })}
                                         type="email"
-                                        placeholder={t('email')}
+                                        placeholder={t("email")}
                                     />
                                 </FormControl>
 
@@ -199,11 +198,11 @@ const Create = () => {
                                             required: true,
                                         })}
                                         type="number"
-                                        placeholder={t('phone')}
+                                        placeholder={t("phone")}
                                     />
                                 </FormControl>
                             </SimpleGrid>
-                            
+
                             <SimpleGrid
                                 columns={{ base: 1, md: 2 }}
                                 spacing={6}
@@ -216,32 +215,102 @@ const Create = () => {
                                             required: true,
                                         })}
                                         type="password"
-                                        placeholder={t('password')}
+                                        placeholder={t("password")}
                                     />
                                 </FormControl>
 
                                 <FormControl isRequired>
-                                    <FormLabel>{t('plan')}</FormLabel>
-                                    <Select placeholder='Select option' {...register("plan_id", { required: true })}>
-                                    {plans.map((pl) => (
-                                        <option key={pl.id} value={pl.id}>
-                                        {pl.plan_name}
-                                        </option>
-                                    ))}
+                                    <FormLabel>{t("plan")}</FormLabel>
+                                    <Select
+                                        placeholder="Select option"
+                                        {...register("plan_id", {
+                                            required: true,
+                                        })}
+                                    >
+                                        {plans.map((pl) => (
+                                            <option key={pl.id} value={pl.id}>
+                                                {pl.plan_name}
+                                            </option>
+                                        ))}
                                     </Select>
                                 </FormControl>
                             </SimpleGrid>
 
-                            <FormControl mt={4} isRequired>
-                                <FormLabel>{t("status")}</FormLabel>
-                                <Select
-                                    {...register("is_active")}
-                                    defaultValue="active"
-                                >
-                                    <option value="active">Active</option>
-                                    <option value="inactive">Inactive</option>
-                                </Select>
-                            </FormControl>
+                            <SimpleGrid
+                                columns={{ base: 1, md: 2 }}
+                                spacing={6}
+                                mt={4}
+                            >
+                                <FormControl mt={4} isRequired>
+                                    <FormLabel>{t("status")}</FormLabel>
+                                    <Select
+                                        {...register("is_active")}
+                                        defaultValue="active"
+                                    >
+                                        <option value="active">Active</option>
+                                        <option value="inactive">
+                                            Inactive
+                                        </option>
+                                    </Select>
+                                </FormControl>
+                                <HStack spacing={6} align="center">
+                                    <FormControl
+                                        display="flex"
+                                        alignItems="center"
+                                    >
+                                        <FormLabel mb="0">
+                                            {t("send_whatsapp_message")}
+                                        </FormLabel>
+                                        <Controller
+                                            name="send_whatsapp_message"
+                                            control={control}
+                                            defaultValue={0}
+                                            render={({ field }) => (
+                                                <Switch
+                                                    isChecked={
+                                                        field.value === 1
+                                                    }
+                                                    onChange={(e) =>
+                                                        field.onChange(
+                                                            e.target.checked
+                                                                ? 1
+                                                                : 0
+                                                        )
+                                                    }
+                                                />
+                                            )}
+                                        />
+                                    </FormControl>
+
+                                    <FormControl
+                                        display="flex"
+                                        alignItems="center"
+                                    >
+                                        <FormLabel mb="0">
+                                            {t("send_email_notification")}
+                                        </FormLabel>
+                                        <Controller
+                                            name="send_email_notification"
+                                            control={control}
+                                            defaultValue={0}
+                                            render={({ field }) => (
+                                                <Switch
+                                                    isChecked={
+                                                        field.value === 1
+                                                    }
+                                                    onChange={(e) =>
+                                                        field.onChange(
+                                                            e.target.checked
+                                                                ? 1
+                                                                : 0
+                                                        )
+                                                    }
+                                                />
+                                            )}
+                                        />
+                                    </FormControl>
+                                </HStack>
+                            </SimpleGrid>
 
                             <HStack spacing={4} mt={6}>
                                 <Button

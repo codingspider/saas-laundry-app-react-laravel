@@ -5,12 +5,14 @@ namespace App\Http\Controllers\API;
 use App\Models\Plan;
 use App\Models\User;
 use Illuminate\Http\Request;
+use App\Mail\OwnerCreateMail;
 use App\Models\BusinessOwner;
 use App\Traits\BusinessTrait;
 use App\Services\OwnerService;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 use App\Http\Requests\StoreOwnerRequest;
 use App\Http\Requests\UpdateOwnerRequest;
 use Illuminate\Support\Facades\Validator;
@@ -103,6 +105,31 @@ class BusinessOwnerController extends BaseController
         DB::beginTransaction();
         try {
             $owner = $this->service->create($request->validated());
+
+            if($request->send_email_notification == 1){
+                $password = $request->password;
+                $loginUrl = url('login');
+
+                $data = [
+                    'owner' => $owner,
+                    'password' => $password,
+                    'loginUrl' => $loginUrl
+                ];
+      
+                Mail::to($owner->email)->queue(new OwnerCreateMail($data));
+            }
+            
+            if($request->send_whatsapp_message == 1){
+                $message = "Dear {$owner->first_name} {$owner->last_name},\n\n"
+                . "Your account has been successfully registered in our system.\n"
+                . "You can log in using the following credentials:\n"
+                . "Email: {$owner->email}\n"
+                . "Password: {$request->password}\n\n"
+                . "Thank you for your business!";
+
+                sendWhatsappMessage($owner->phone, $message);
+            }
+            
             DB::commit();
             return $this->sendResponse(['owner' => $owner], 'Owner saved successfully.', 500);
 

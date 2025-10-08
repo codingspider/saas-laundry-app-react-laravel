@@ -1018,6 +1018,12 @@
         'channel' => NULL,
       ),
     ),
+    'twilio' => 
+    array (
+      'sid' => 'AC4789463defc03d119d51ef31b71e3ddb',
+      'token' => 'fd93d2605b4319947ff2804067d40677',
+      'from' => 'whatsapp:+14155238886',
+    ),
   ),
   'session' => 
   array (

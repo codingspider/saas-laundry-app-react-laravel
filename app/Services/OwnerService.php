@@ -14,7 +14,7 @@ class OwnerService
     
     public function getAll()
     {
-        return BusinessOwner::latest()->paginate(10);
+        return BusinessOwner::with('business')->latest()->paginate(10);
     }
 
     public function find($id)
