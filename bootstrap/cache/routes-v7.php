@@ -93,7 +93,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::vr47UUU6wwpzygWT',
+            '_route' => 'generated::fRzpBi3y22l8mMgd',
           ),
           1 => NULL,
           2 => 
@@ -112,7 +112,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::KrCNUpYtiUDqjdLT',
+            '_route' => 'generated::cbsx78GeGUHBltB7',
           ),
           1 => NULL,
           2 => 
@@ -131,7 +131,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::zkbmntJDEDjBnz4j',
+            '_route' => 'generated::9ioX63lg0IlNnPa8',
           ),
           1 => NULL,
           2 => 
@@ -150,7 +150,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::Lzkm3T9FiaWXjaBE',
+            '_route' => 'generated::8WF2sd9L0Jegpfgi',
           ),
           1 => NULL,
           2 => 
@@ -275,13 +275,89 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
+      '/api/superadmin/owners' => 
+      array (
+        0 => 
+        array (
+          0 => 
+          array (
+            '_route' => 'owners.index',
+          ),
+          1 => NULL,
+          2 => 
+          array (
+            'GET' => 0,
+            'HEAD' => 1,
+          ),
+          3 => NULL,
+          4 => false,
+          5 => false,
+          6 => NULL,
+        ),
+        1 => 
+        array (
+          0 => 
+          array (
+            '_route' => 'owners.store',
+          ),
+          1 => NULL,
+          2 => 
+          array (
+            'POST' => 0,
+          ),
+          3 => NULL,
+          4 => false,
+          5 => false,
+          6 => NULL,
+        ),
+      ),
+      '/api/superadmin/owners/create' => 
+      array (
+        0 => 
+        array (
+          0 => 
+          array (
+            '_route' => 'owners.create',
+          ),
+          1 => NULL,
+          2 => 
+          array (
+            'GET' => 0,
+            'HEAD' => 1,
+          ),
+          3 => NULL,
+          4 => false,
+          5 => false,
+          6 => NULL,
+        ),
+      ),
+      '/api/superadmin/get/plans' => 
+      array (
+        0 => 
+        array (
+          0 => 
+          array (
+            '_route' => 'generated::kZS0fGGvP1k7dIqP',
+          ),
+          1 => NULL,
+          2 => 
+          array (
+            'GET' => 0,
+            'HEAD' => 1,
+          ),
+          3 => NULL,
+          4 => false,
+          5 => false,
+          6 => NULL,
+        ),
+      ),
       '/api/translations' => 
       array (
         0 => 
         array (
           0 => 
           array (
-            '_route' => 'generated::j98FlQhKajaQviyT',
+            '_route' => 'generated::pUxahrLe7PzdlVze',
           ),
           1 => NULL,
           2 => 
@@ -301,7 +377,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::3r5P6i6pElBdHk2F',
+            '_route' => 'generated::7TJTw5EHeFwxE4KN',
           ),
           1 => NULL,
           2 => 
@@ -318,7 +394,7 @@ app('router')->setCompiledRoutes(
     ),
     2 => 
     array (
-      0 => '{^(?|/api/superadmin/(?|users/([^/]++)(?|(*:43)|/edit(*:55)|(*:62))|plans/([^/]++)(?|(*:87)|/edit(*:99)|(*:106)))|/(.*)(*:121)|/storage/(.*)(*:142))/?$}sDu',
+      0 => '{^(?|/api/superadmin/(?|users/([^/]++)(?|(*:43)|/edit(*:55)|(*:62))|plans/([^/]++)(?|(*:87)|/edit(*:99)|(*:106))|owners/([^/]++)(?|(*:133)|/edit(*:146)|(*:154)))|/(.*)(*:169)|/storage/(.*)(*:190))/?$}sDu',
     ),
     3 => 
     array (
@@ -498,13 +574,101 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      121 => 
+      133 => 
       array (
         0 => 
         array (
           0 => 
           array (
-            '_route' => 'generated::kJUKVyky3JxO2UWm',
+            '_route' => 'owners.show',
+          ),
+          1 => 
+          array (
+            0 => 'owner',
+          ),
+          2 => 
+          array (
+            'GET' => 0,
+            'HEAD' => 1,
+          ),
+          3 => NULL,
+          4 => false,
+          5 => true,
+          6 => NULL,
+        ),
+      ),
+      146 => 
+      array (
+        0 => 
+        array (
+          0 => 
+          array (
+            '_route' => 'owners.edit',
+          ),
+          1 => 
+          array (
+            0 => 'owner',
+          ),
+          2 => 
+          array (
+            'GET' => 0,
+            'HEAD' => 1,
+          ),
+          3 => NULL,
+          4 => false,
+          5 => false,
+          6 => NULL,
+        ),
+      ),
+      154 => 
+      array (
+        0 => 
+        array (
+          0 => 
+          array (
+            '_route' => 'owners.update',
+          ),
+          1 => 
+          array (
+            0 => 'owner',
+          ),
+          2 => 
+          array (
+            'PUT' => 0,
+            'PATCH' => 1,
+          ),
+          3 => NULL,
+          4 => false,
+          5 => true,
+          6 => NULL,
+        ),
+        1 => 
+        array (
+          0 => 
+          array (
+            '_route' => 'owners.destroy',
+          ),
+          1 => 
+          array (
+            0 => 'owner',
+          ),
+          2 => 
+          array (
+            'DELETE' => 0,
+          ),
+          3 => NULL,
+          4 => false,
+          5 => true,
+          6 => NULL,
+        ),
+      ),
+      169 => 
+      array (
+        0 => 
+        array (
+          0 => 
+          array (
+            '_route' => 'generated::p1ua17uy757EAz4U',
           ),
           1 => 
           array (
@@ -521,7 +685,7 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      142 => 
+      190 => 
       array (
         0 => 
         array (
@@ -714,7 +878,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::vr47UUU6wwpzygWT' => 
+    'generated::fRzpBi3y22l8mMgd' => 
     array (
       'methods' => 
       array (
@@ -734,7 +898,7 @@ app('router')->setCompiledRoutes(
         'where' => 
         array (
         ),
-        'as' => 'generated::vr47UUU6wwpzygWT',
+        'as' => 'generated::fRzpBi3y22l8mMgd',
       ),
       'fallback' => false,
       'defaults' => 
@@ -750,7 +914,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::KrCNUpYtiUDqjdLT' => 
+    'generated::cbsx78GeGUHBltB7' => 
     array (
       'methods' => 
       array (
@@ -770,7 +934,7 @@ app('router')->setCompiledRoutes(
         'where' => 
         array (
         ),
-        'as' => 'generated::KrCNUpYtiUDqjdLT',
+        'as' => 'generated::cbsx78GeGUHBltB7',
       ),
       'fallback' => false,
       'defaults' => 
@@ -786,7 +950,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::zkbmntJDEDjBnz4j' => 
+    'generated::9ioX63lg0IlNnPa8' => 
     array (
       'methods' => 
       array (
@@ -806,7 +970,7 @@ app('router')->setCompiledRoutes(
         'where' => 
         array (
         ),
-        'as' => 'generated::zkbmntJDEDjBnz4j',
+        'as' => 'generated::9ioX63lg0IlNnPa8',
       ),
       'fallback' => false,
       'defaults' => 
@@ -822,7 +986,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::Lzkm3T9FiaWXjaBE' => 
+    'generated::8WF2sd9L0Jegpfgi' => 
     array (
       'methods' => 
       array (
@@ -842,7 +1006,7 @@ app('router')->setCompiledRoutes(
         'where' => 
         array (
         ),
-        'as' => 'generated::Lzkm3T9FiaWXjaBE',
+        'as' => 'generated::8WF2sd9L0Jegpfgi',
       ),
       'fallback' => false,
       'defaults' => 
@@ -1386,7 +1550,309 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::j98FlQhKajaQviyT' => 
+    'owners.index' => 
+    array (
+      'methods' => 
+      array (
+        0 => 'GET',
+        1 => 'HEAD',
+      ),
+      'uri' => 'api/superadmin/owners',
+      'action' => 
+      array (
+        'middleware' => 
+        array (
+          0 => 'api',
+          1 => 'auth:sanctum',
+        ),
+        'as' => 'owners.index',
+        'uses' => 'App\\Http\\Controllers\\API\\BusinessOwnerController@index',
+        'controller' => 'App\\Http\\Controllers\\API\\BusinessOwnerController@index',
+        'namespace' => NULL,
+        'prefix' => 'api/superadmin',
+        'where' => 
+        array (
+        ),
+      ),
+      'fallback' => false,
+      'defaults' => 
+      array (
+      ),
+      'wheres' => 
+      array (
+      ),
+      'bindingFields' => 
+      array (
+      ),
+      'lockSeconds' => NULL,
+      'waitSeconds' => NULL,
+      'withTrashed' => false,
+    ),
+    'owners.create' => 
+    array (
+      'methods' => 
+      array (
+        0 => 'GET',
+        1 => 'HEAD',
+      ),
+      'uri' => 'api/superadmin/owners/create',
+      'action' => 
+      array (
+        'middleware' => 
+        array (
+          0 => 'api',
+          1 => 'auth:sanctum',
+        ),
+        'as' => 'owners.create',
+        'uses' => 'App\\Http\\Controllers\\API\\BusinessOwnerController@create',
+        'controller' => 'App\\Http\\Controllers\\API\\BusinessOwnerController@create',
+        'namespace' => NULL,
+        'prefix' => 'api/superadmin',
+        'where' => 
+        array (
+        ),
+      ),
+      'fallback' => false,
+      'defaults' => 
+      array (
+      ),
+      'wheres' => 
+      array (
+      ),
+      'bindingFields' => 
+      array (
+      ),
+      'lockSeconds' => NULL,
+      'waitSeconds' => NULL,
+      'withTrashed' => false,
+    ),
+    'owners.store' => 
+    array (
+      'methods' => 
+      array (
+        0 => 'POST',
+      ),
+      'uri' => 'api/superadmin/owners',
+      'action' => 
+      array (
+        'middleware' => 
+        array (
+          0 => 'api',
+          1 => 'auth:sanctum',
+        ),
+        'as' => 'owners.store',
+        'uses' => 'App\\Http\\Controllers\\API\\BusinessOwnerController@store',
+        'controller' => 'App\\Http\\Controllers\\API\\BusinessOwnerController@store',
+        'namespace' => NULL,
+        'prefix' => 'api/superadmin',
+        'where' => 
+        array (
+        ),
+      ),
+      'fallback' => false,
+      'defaults' => 
+      array (
+      ),
+      'wheres' => 
+      array (
+      ),
+      'bindingFields' => 
+      array (
+      ),
+      'lockSeconds' => NULL,
+      'waitSeconds' => NULL,
+      'withTrashed' => false,
+    ),
+    'owners.show' => 
+    array (
+      'methods' => 
+      array (
+        0 => 'GET',
+        1 => 'HEAD',
+      ),
+      'uri' => 'api/superadmin/owners/{owner}',
+      'action' => 
+      array (
+        'middleware' => 
+        array (
+          0 => 'api',
+          1 => 'auth:sanctum',
+        ),
+        'as' => 'owners.show',
+        'uses' => 'App\\Http\\Controllers\\API\\BusinessOwnerController@show',
+        'controller' => 'App\\Http\\Controllers\\API\\BusinessOwnerController@show',
+        'namespace' => NULL,
+        'prefix' => 'api/superadmin',
+        'where' => 
+        array (
+        ),
+      ),
+      'fallback' => false,
+      'defaults' => 
+      array (
+      ),
+      'wheres' => 
+      array (
+      ),
+      'bindingFields' => 
+      array (
+      ),
+      'lockSeconds' => NULL,
+      'waitSeconds' => NULL,
+      'withTrashed' => false,
+    ),
+    'owners.edit' => 
+    array (
+      'methods' => 
+      array (
+        0 => 'GET',
+        1 => 'HEAD',
+      ),
+      'uri' => 'api/superadmin/owners/{owner}/edit',
+      'action' => 
+      array (
+        'middleware' => 
+        array (
+          0 => 'api',
+          1 => 'auth:sanctum',
+        ),
+        'as' => 'owners.edit',
+        'uses' => 'App\\Http\\Controllers\\API\\BusinessOwnerController@edit',
+        'controller' => 'App\\Http\\Controllers\\API\\BusinessOwnerController@edit',
+        'namespace' => NULL,
+        'prefix' => 'api/superadmin',
+        'where' => 
+        array (
+        ),
+      ),
+      'fallback' => false,
+      'defaults' => 
+      array (
+      ),
+      'wheres' => 
+      array (
+      ),
+      'bindingFields' => 
+      array (
+      ),
+      'lockSeconds' => NULL,
+      'waitSeconds' => NULL,
+      'withTrashed' => false,
+    ),
+    'owners.update' => 
+    array (
+      'methods' => 
+      array (
+        0 => 'PUT',
+        1 => 'PATCH',
+      ),
+      'uri' => 'api/superadmin/owners/{owner}',
+      'action' => 
+      array (
+        'middleware' => 
+        array (
+          0 => 'api',
+          1 => 'auth:sanctum',
+        ),
+        'as' => 'owners.update',
+        'uses' => 'App\\Http\\Controllers\\API\\BusinessOwnerController@update',
+        'controller' => 'App\\Http\\Controllers\\API\\BusinessOwnerController@update',
+        'namespace' => NULL,
+        'prefix' => 'api/superadmin',
+        'where' => 
+        array (
+        ),
+      ),
+      'fallback' => false,
+      'defaults' => 
+      array (
+      ),
+      'wheres' => 
+      array (
+      ),
+      'bindingFields' => 
+      array (
+      ),
+      'lockSeconds' => NULL,
+      'waitSeconds' => NULL,
+      'withTrashed' => false,
+    ),
+    'owners.destroy' => 
+    array (
+      'methods' => 
+      array (
+        0 => 'DELETE',
+      ),
+      'uri' => 'api/superadmin/owners/{owner}',
+      'action' => 
+      array (
+        'middleware' => 
+        array (
+          0 => 'api',
+          1 => 'auth:sanctum',
+        ),
+        'as' => 'owners.destroy',
+        'uses' => 'App\\Http\\Controllers\\API\\BusinessOwnerController@destroy',
+        'controller' => 'App\\Http\\Controllers\\API\\BusinessOwnerController@destroy',
+        'namespace' => NULL,
+        'prefix' => 'api/superadmin',
+        'where' => 
+        array (
+        ),
+      ),
+      'fallback' => false,
+      'defaults' => 
+      array (
+      ),
+      'wheres' => 
+      array (
+      ),
+      'bindingFields' => 
+      array (
+      ),
+      'lockSeconds' => NULL,
+      'waitSeconds' => NULL,
+      'withTrashed' => false,
+    ),
+    'generated::kZS0fGGvP1k7dIqP' => 
+    array (
+      'methods' => 
+      array (
+        0 => 'GET',
+        1 => 'HEAD',
+      ),
+      'uri' => 'api/superadmin/get/plans',
+      'action' => 
+      array (
+        'middleware' => 
+        array (
+          0 => 'api',
+          1 => 'auth:sanctum',
+        ),
+        'uses' => 'App\\Http\\Controllers\\API\\BusinessOwnerController@getAllPlans',
+        'controller' => 'App\\Http\\Controllers\\API\\BusinessOwnerController@getAllPlans',
+        'namespace' => NULL,
+        'prefix' => 'api/superadmin',
+        'where' => 
+        array (
+        ),
+        'as' => 'generated::kZS0fGGvP1k7dIqP',
+      ),
+      'fallback' => false,
+      'defaults' => 
+      array (
+      ),
+      'wheres' => 
+      array (
+      ),
+      'bindingFields' => 
+      array (
+      ),
+      'lockSeconds' => NULL,
+      'waitSeconds' => NULL,
+      'withTrashed' => false,
+    ),
+    'generated::pUxahrLe7PzdlVze' => 
     array (
       'methods' => 
       array (
@@ -1422,7 +1888,7 @@ app('router')->setCompiledRoutes(
         'where' => 
         array (
         ),
-        'as' => 'generated::j98FlQhKajaQviyT',
+        'as' => 'generated::pUxahrLe7PzdlVze',
       ),
       'fallback' => false,
       'defaults' => 
@@ -1438,7 +1904,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::3r5P6i6pElBdHk2F' => 
+    'generated::7TJTw5EHeFwxE4KN' => 
     array (
       'methods' => 
       array (
@@ -1467,7 +1933,7 @@ app('router')->setCompiledRoutes(
                         \'exception\' => $exception,
                     ]), status: $exception ? 500 : 200);
                 }";s:5:"scope";s:54:"Illuminate\\Foundation\\Configuration\\ApplicationBuilder";s:4:"this";N;s:4:"self";s:32:"00000000000005420000000000000000";}}',
-        'as' => 'generated::3r5P6i6pElBdHk2F',
+        'as' => 'generated::7TJTw5EHeFwxE4KN',
       ),
       'fallback' => false,
       'defaults' => 
@@ -1483,7 +1949,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::kJUKVyky3JxO2UWm' => 
+    'generated::p1ua17uy757EAz4U' => 
     array (
       'methods' => 
       array (
@@ -1499,13 +1965,13 @@ app('router')->setCompiledRoutes(
         ),
         'uses' => 'O:55:"Laravel\\SerializableClosure\\UnsignedSerializableClosure":1:{s:12:"serializable";O:46:"Laravel\\SerializableClosure\\Serializers\\Native":5:{s:3:"use";a:0:{}s:8:"function";s:44:"function () {
     return \\view(\'welcome\');
-}";s:5:"scope";s:37:"Illuminate\\Routing\\RouteFileRegistrar";s:4:"this";N;s:4:"self";s:32:"00000000000008030000000000000000";}}',
+}";s:5:"scope";s:37:"Illuminate\\Routing\\RouteFileRegistrar";s:4:"this";N;s:4:"self";s:32:"000000000000080b0000000000000000";}}',
         'namespace' => NULL,
         'prefix' => '',
         'where' => 
         array (
         ),
-        'as' => 'generated::kJUKVyky3JxO2UWm',
+        'as' => 'generated::p1ua17uy757EAz4U',
       ),
       'fallback' => false,
       'defaults' => 
@@ -1538,7 +2004,7 @@ app('router')->setCompiledRoutes(
                         $config,
                         $isProduction
                     ))($request, $path);
-                }";s:5:"scope";s:47:"Illuminate\\Filesystem\\FilesystemServiceProvider";s:4:"this";N;s:4:"self";s:32:"00000000000008050000000000000000";}}',
+                }";s:5:"scope";s:47:"Illuminate\\Filesystem\\FilesystemServiceProvider";s:4:"this";N;s:4:"self";s:32:"000000000000080d0000000000000000";}}',
         'as' => 'storage.local',
       ),
       'fallback' => false,

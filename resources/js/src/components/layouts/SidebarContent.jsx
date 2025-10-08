@@ -31,7 +31,7 @@ import {
 } from "@chakra-ui/react";
 import { useTranslation } from "react-i18next";
 import SaveOrder from "../order/SaveOrder";
-import { PLAN_LIST_PATH, USER_LIST } from "../../router";
+import { OWNER_LIST, PLAN_LIST_PATH, USER_LIST } from "../../router";
 
 const SidebarContent = ({ onClose, ...rest }) => {
     const { t } = useTranslation();
@@ -166,6 +166,17 @@ const SidebarContent = ({ onClose, ...rest }) => {
                         label={t("user_list")}
                         small
                     />
+                    <NavLink
+                        to={OWNER_LIST}
+                        icon={null}
+                        activeBg={activeBg}
+                        activeColor={activeColor}
+                        hoverBg={hoverBg}
+                        active={isActive(OWNER_LIST)}
+                        label={t("owner_list")}
+                        small
+                    />
+
                     <NavLink
                         to="/super/admin/expense"
                         icon={null}

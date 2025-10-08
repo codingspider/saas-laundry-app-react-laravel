@@ -96,7 +96,7 @@ return [
     'add' => 'Add',
     'plan_list' => 'Plan List',
     'price' => 'Price',
-    'duration' => 'Duration (Days)',
+    'duration' => 'Duration',
     'billing_cycle' => 'Billing Cycle',
     'number_of_customer' => 'Number of Customers',
     'number_of_staff' => 'Staff Users',
@@ -111,5 +111,9 @@ return [
     'reporting' => 'Reporting',
     'cancel' => 'Cancel',
     'edit_plan' => 'Edit Plan',
+    'owner_list' => 'Owner List',
+    'last_name' => 'Last Name',
+    'first_name' => 'First Name',
+    'business_name' => 'Business Name',
 
 ];

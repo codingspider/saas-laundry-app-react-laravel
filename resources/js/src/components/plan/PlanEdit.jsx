@@ -210,8 +210,9 @@ const PlanEdit = () => {
                                         })}
                                         defaultValue="monthly"
                                     >
-                                        <option value="monthly">Monthly</option>
-                                        <option value="yearly">Yearly</option>
+                                        <option value="days">Days</option>
+                                        <option value="months">Months</option>
+                                        <option value="years">Years</option>
                                     </Select>
                                 </FormControl>
                             </SimpleGrid>

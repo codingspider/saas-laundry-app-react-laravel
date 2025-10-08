@@ -17,6 +17,9 @@ import UserEdit from "./components/user/UserEdit";
 import PlanList from "./components/plan/PlanList";
 import PlanCreate from "./components/plan/PlanCreate";
 import PlanEdit from "./components/plan/PlanEdit";
+import OwnerList from "./components/owner/List";
+import OwnerCreate from "./components/owner/Create";
+import OwnerEdit from "./components/owner/Edit";
 
 // ✅ Public Routes
 export const ROOT = "/";
@@ -44,6 +47,10 @@ export const PLAN_LIST = "plan/list";
 export const PLAN_ADD = "plan/create";
 export const PLAN_EDIT = "plan/edit/:id";
 
+export const OWNER_LIST = "owner/list";
+export const OWNER_ADD = "owner/create";
+export const OWNER_EDIT = "owner/edit/:id";
+
 export const USER_LIST_PATH = `${SUPER_ADMIN_BASE}/user/list`;
 export const USER_ADD_PATH = `${SUPER_ADMIN_BASE}/user/create`;
 export const USER_EDIT_PATH = (id) => `${SUPER_ADMIN_BASE}/user/edit/${id}`;
@@ -51,6 +58,10 @@ export const USER_EDIT_PATH = (id) => `${SUPER_ADMIN_BASE}/user/edit/${id}`;
 export const PLAN_LIST_PATH = `${SUPER_ADMIN_BASE}/plan/list`;
 export const PLAN_ADD_PATH = `${SUPER_ADMIN_BASE}/plan/create`;
 export const PLAN_EDIT_PATH = (id) => `${SUPER_ADMIN_BASE}/plan/edit/${id}`;
+
+export const OWNER_LIST_PATH = `${SUPER_ADMIN_BASE}/owner/list`;
+export const OWNER_ADD_PATH = `${SUPER_ADMIN_BASE}/owner/create`;
+export const OWNER_EDIT_PATH = (id) => `${SUPER_ADMIN_BASE}/owner/edit/${id}`;
 
 const router = createBrowserRouter([
     {
@@ -104,7 +115,6 @@ const router = createBrowserRouter([
                     </ProtectedRoute>
                 ),
             },
-
             {
                 path: USER_LIST,
                 element: (
@@ -129,7 +139,6 @@ const router = createBrowserRouter([
                     </ProtectedRoute>
                 ),
             },
-
             {
                 path: PLAN_LIST,
                 element: (
@@ -151,6 +160,30 @@ const router = createBrowserRouter([
                 element: (
                     <ProtectedRoute role="superadmin">
                         <PlanEdit />
+                    </ProtectedRoute>
+                ),
+            },
+            {
+                path: OWNER_LIST,
+                element: (
+                    <ProtectedRoute role="superadmin">
+                        <OwnerList />
+                    </ProtectedRoute>
+                ),
+            },
+            {
+                path: OWNER_ADD,
+                element: (
+                    <ProtectedRoute role="superadmin">
+                        <OwnerCreate />
+                    </ProtectedRoute>
+                ),
+            },
+            {
+                path: OWNER_EDIT,
+                element: (
+                    <ProtectedRoute role="superadmin">
+                        <OwnerEdit />
                     </ProtectedRoute>
                 ),
             },

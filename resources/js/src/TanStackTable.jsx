@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from "react";
 import {
   Table,
   Thead,
@@ -11,33 +11,43 @@ import {
   Button,
   Box,
   Spinner,
-} from '@chakra-ui/react';
+} from "@chakra-ui/react";
 import {
   useReactTable,
   getCoreRowModel,
   getPaginationRowModel,
   getFilteredRowModel,
   flexRender,
-} from '@tanstack/react-table';
+} from "@tanstack/react-table";
 import { useTranslation } from "react-i18next";
-import { Link as ReactRouterLink } from 'react-router-dom'
-import { Link as ChakraLink } from '@chakra-ui/react'
+import { Link as ReactRouterLink } from "react-router-dom";
 
-/**
- * Generic Chakra table powered by TanStack Table.
- */
+// ✅ Fuzzy global filter (case-insensitive)
+function fuzzyGlobalFilter(row, columnId, filterValue) {
+  if (!filterValue) return true;
+  const search = filterValue.toLowerCase();
+
+  // skip "actions" column
+  if (columnId === "actions") return true;
+
+  const value = row.getValue(columnId);
+  if (value == null) return false;
+
+  return String(value).toLowerCase().includes(search);
+}
+
 export default function TanStackTable({
   columns,
   data,
-  globalFilter,
-  setGlobalFilter,
   pageIndex,
   pageSize,
   setPageIndex,
   pageCount,
   isLoading,
-  addURL
+  addURL,
 }) {
+  const [globalFilter, setGlobalFilter] = useState("");
+
   const table = useReactTable({
     data,
     columns,
@@ -45,10 +55,11 @@ export default function TanStackTable({
       globalFilter,
       pagination: { pageIndex, pageSize },
     },
-    onGlobalFilterChange: setGlobalFilter,
-    onPaginationChange: updater => setPageIndex(updater.pageIndex),
-    manualPagination: true, // because we fetch from server
+    onPaginationChange: (updater) =>
+      setPageIndex(typeof updater === "function" ? updater({ pageIndex }).pageIndex : updater.pageIndex),
+    manualPagination: true, // server-side
     pageCount,
+    globalFilterFn: fuzzyGlobalFilter,
     getCoreRowModel: getCoreRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
@@ -58,43 +69,46 @@ export default function TanStackTable({
 
   return (
     <Box>
-      {/* Search */}
+      {/* Global Search */}
       <Flex mb={4} justifyContent="space-between">
         <Input
           placeholder="Search..."
-          value={globalFilter ?? ''}
-          onChange={e => setGlobalFilter(e.target.value)}
+          value={globalFilter ?? ""}
+          onChange={(e) => setGlobalFilter(e.target.value)}
           maxW="250px"
         />
         <Button
-            colorScheme="teal"
-            as={ReactRouterLink}
-            to={addURL}
-            display={{ base: 'none', md: 'inline-flex' }}
-            px={4}
-            py={2}
-            whiteSpace="normal"
-            textAlign="center"
+          colorScheme="teal"
+          as={ReactRouterLink}
+          to={addURL}
+          display={{ base: "none", md: "inline-flex" }}
+          px={4}
+          py={2}
+          whiteSpace="normal"
+          textAlign="center"
         >
-            {t('add')}
+          {t("add")}
         </Button>
-
       </Flex>
 
       {/* Table */}
       <Box overflowX="auto">
         <Table variant="striped" size="sm">
           <Thead>
-            {table.getHeaderGroups().map(headerGroup => (
+            {table.getHeaderGroups().map((headerGroup) => (
               <Tr key={headerGroup.id}>
-                {headerGroup.headers.map(header => (
+                {headerGroup.headers.map((header) => (
                   <Th key={header.id}>
-                    {flexRender(header.column.columnDef.header, header.getContext())}
+                    {flexRender(
+                      header.column.columnDef.header,
+                      header.getContext()
+                    )}
                   </Th>
                 ))}
               </Tr>
             ))}
           </Thead>
+
           <Tbody>
             {isLoading ? (
               <Tr>
@@ -103,11 +117,14 @@ export default function TanStackTable({
                 </Td>
               </Tr>
             ) : (
-              table.getRowModel().rows.map(row => (
+              table.getRowModel().rows.map((row) => (
                 <Tr key={row.id}>
-                  {row.getVisibleCells().map(cell => (
+                  {row.getVisibleCells().map((cell) => (
                     <Td key={cell.id}>
-                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      {flexRender(
+                        cell.column.columnDef.cell,
+                        cell.getContext()
+                      )}
                     </Td>
                   ))}
                 </Tr>

@@ -34,7 +34,7 @@ export default function PlanList() {
 
     // Fetch data whenever page or search changes
     // assumes: pageIndex, pageSize, globalFilter, setData, setPageCount, setIsLoading are in scope
-    const fetchUsers = async () => {
+    const fetchPlans = async () => {
         try {
             setIsLoading(true);
             // Browser online: request server data with pagination & filter
@@ -53,13 +53,13 @@ export default function PlanList() {
             setData(users);
             setPageCount(Math.ceil(total / pageSize));
         } catch (err) {
-            console.error("fetchUsers error:", err);
+            console.error("fetchPlans error:", err);
         } finally {
             setIsLoading(false);
         }
     };
     useEffect(() => {
-        fetchUsers();
+        fetchPlans();
     }, [pageIndex, globalFilter]);
 
     const deletePlan = async (id) => {
@@ -101,9 +101,9 @@ export default function PlanList() {
         }
     };
     const columns = [
-        { header: "ID", accessorKey: "id" },
+        { header: "ID", accessorKey: "id", enableColumnFilter: false, },
         { header: "Name", accessorKey: "plan_name" },
-        { header: "Price", accessorKey: "price" },
+        { header: "Price", accessorKey: "price",  enableColumnFilter: true, },
         { header: "Duration (Days)", accessorKey: "duration" },
         { header: "Billing Cycle", accessorKey: "billing_cycle" },
         { header: "Status", accessorKey: "status" },
@@ -134,7 +134,7 @@ export default function PlanList() {
                         </ChakraLink>
                     </Box>
                 </>
-            ),
+            ), enableColumnFilter: false,
         },
     ];
 
