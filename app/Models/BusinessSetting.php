@@ -10,9 +10,16 @@ class BusinessSetting extends Model
 
     protected $guarded = ['id'];
 
-    public function owner()
+    public function owner(): BelongsTo
     {
-        return $this->belongsTo(BusinessOwner::class, 'owner_id', 'id');
+        return $this->belongsTo(BusinessOwner::class);
+    }
+
+    public function users(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'business_user')
+                    ->withPivot('role')
+                    ->withTimestamps();
     }
 
     public function subscriptions()

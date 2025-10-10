@@ -8,9 +8,14 @@ class BusinessOwner extends Model
 {
     protected $guarded = ['id'];
 
-    public function business()
+    public function user(): BelongsTo
     {
-        return $this->hasOne(BusinessSetting::class, 'owner_id', 'id');
+        return $this->belongsTo(User::class);
+    }
+
+    public function businesses(): HasMany
+    {
+        return $this->hasMany(BusinessSetting::class);
     }
 
     public function subscription()

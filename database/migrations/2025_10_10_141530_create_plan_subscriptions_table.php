@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('plan_subscriptions', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('business_id')->constrained('business')->onDelete('cascade');
+            $table->foreignId('business_id')->constrained('businesses')->onDelete('cascade');
             $table->foreignId('plan_id')->constrained('plans')->onDelete('cascade');
             $table->date('start_date');
             $table->date('end_date');

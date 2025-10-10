@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        $this->call(CurrenciesTableSeeder::class);
         $this->call(UserSeeder::class);
     }
 }

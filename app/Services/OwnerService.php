@@ -14,7 +14,7 @@ class OwnerService
     
     public function getAll()
     {
-        return BusinessOwner::with('business')->latest()->paginate(10);
+        return User::latest()->paginate(10);
     }
 
     public function find($id)
@@ -36,11 +36,11 @@ class OwnerService
             'password' => $pass,
         ]);
 
-        $owner = $this->ownerCreate($user, $data);
-        $business = $this->businessCreate($owner, $data);
-        $subscribe = $this->planSubscription($business, $data);
+        // $owner = $this->ownerCreate($user, $data);
+        // $business = $this->businessCreate($owner, $data);
+        // $subscribe = $this->planSubscription($business, $data);
 
-        return $owner;
+        return $user;
     }
 
 

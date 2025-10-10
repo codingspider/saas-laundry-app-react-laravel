@@ -189,6 +189,27 @@ const router = createBrowserRouter([
             },
         ],
     },
+    
+    
+    // 🔐 BUSINESS OWNER ROUTES
+    {
+        path: USER_BASE,
+        element: <MainLayout />,
+        errorElement: <ErrorPage />,
+        children: [
+        { path: DASHBOARD, element: <ProtectedRoute role="user"><Dashboard /></ProtectedRoute> },
+        ],
+    },
+
+    // 🔐 STAFF ROUTES
+    {
+        path: STAFF_BASE,
+        element: <MainLayout />,
+        errorElement: <ErrorPage />,
+        children: [
+        { path: DASHBOARD, element: <ProtectedRoute role="staff"><Dashboard /></ProtectedRoute> },
+        ],
+    },
 ]);
 
 export default router;

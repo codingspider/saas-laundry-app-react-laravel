@@ -16,13 +16,7 @@ class UserController extends BaseController
     {
         try {
             $search = $request->input('search');
-            $query = User::query();
-
-            if ($search) {
-                $query->where('name', 'like', "%{$search}%")->orWhere('email', 'like', "%{$search}%");
-            }
-
-            $data = $query->whereNotIn('role', ['superadmin', 'admin'])->paginate(10);
+            $data = User::whereNotIn('role', ['superadmin', 'admin'])->paginate(10);
             return $this->sendResponse($data, 'User retrived successfully.');
 
         } catch (\Exception $e) {

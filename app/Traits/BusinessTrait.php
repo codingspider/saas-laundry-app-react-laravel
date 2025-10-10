@@ -16,15 +16,10 @@ trait BusinessTrait
      */
     public function ownerCreate($user, array $data)
     {
-        return BusinessOwner::create([
-            'first_name' => $data['first_name'],
-            'last_name'  => $data['last_name'],
-            'email'      => $data['email'],
-            'phone'      => $data['phone'] ?? null,
-            'password'   => Hash::make($data['password']),
-            'is_active'  => $data['is_active'] ?? 'active',
-            'user_id'    => $user->id,
-            'created_by' => auth()->id(),
+        $business = $owner->businesses()->create([
+            'user_id' => $user->id,
+            'name' => 'TechZone Ltd.',
+            'industry' => 'IT Services',
         ]);
     }
 

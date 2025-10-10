@@ -42,4 +42,18 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    // User owns many businesses
+    public function businesses(): HasMany
+    {
+        return $this->hasMany(Business::class);
+    }
+
+    // User can work in many branches
+    public function branches(): BelongsToMany
+    {
+        return $this->belongsToMany(Branch::class, 'branch_user')
+                    ->withPivot('role')
+                    ->withTimestamps();
+    }
 }

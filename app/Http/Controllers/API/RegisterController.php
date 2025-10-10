@@ -53,6 +53,12 @@ class RegisterController extends BaseController
             $success['name'] =  $user->name;
             $success['role'] =  $user->role;
 
+            $owner = $user->businessOwner;
+            if($owner){
+                $business = $owner->business;
+                session()->put('business_id', $business ? $business->id : null);
+            }
+
             $user->last_login_at = now();
             $user->save();
    
