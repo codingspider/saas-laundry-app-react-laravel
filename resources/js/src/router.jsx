@@ -33,10 +33,14 @@ export const SUPER_ADMIN_BASE = "/super/admin";
 export const ADMIN_BASE = "/admin";
 export const USER_BASE = "/user";
 export const STAFF_BASE = "/staff";
+export const OWNER_BASE = "/owner";
 export const DASHBOARD = "dashboard";
 
 export const MASTER_SETTING = `${SUPER_ADMIN_BASE}/settings`;
 export const DASHBOARD_PATH = `${SUPER_ADMIN_BASE}/dashboard`;
+export const OWNER_DASHBOARD_PATH = `${OWNER_BASE}/dashboard`;
+
+
 export const SAVE_ORDER = `${SUPER_ADMIN_BASE}/save/order`;
 
 export const USER_LIST = "user/list";
@@ -193,11 +197,11 @@ const router = createBrowserRouter([
     
     // 🔐 BUSINESS OWNER ROUTES
     {
-        path: USER_BASE,
+        path: OWNER_BASE,
         element: <MainLayout />,
         errorElement: <ErrorPage />,
         children: [
-        { path: DASHBOARD, element: <ProtectedRoute role="user"><Dashboard /></ProtectedRoute> },
+        { path: DASHBOARD, element: <ProtectedRoute role="owner"><Dashboard /></ProtectedRoute> },
         ],
     },
 

@@ -35,6 +35,7 @@ const Edit = () => {
     const toast = useToast();
     const navigate = useNavigate();
     const { id } = useParams();
+    const [currencies, setCurrency] = useState([]);
 
     const onSubmit = async (data) => {
         setIsSubmitting(true);
@@ -72,20 +73,26 @@ const Edit = () => {
     const getOwner = async () => {
         const res = await api.get(`superadmin/owners/${id}/edit`);
         const owner = res.data.data;
-        console.log(owner);
         reset({
-            'first_name' : owner.first_name,
-            'last_name' : owner.last_name,
-            'email' : owner.email,
-            'phone' : owner.phone,
-            'is_active' : owner.is_active,
-            'business_name' : owner.business.business_name,
-            'address' : owner.business.address,
-        })
+            first_name: owner.first_name,
+            last_name: owner.last_name,
+            email: owner.email,
+            phone: owner.phone,
+            status: owner.status,
+            business_name: owner.business.name,
+            currency_id: owner.business.currency_id,
+            phone: owner.business.phone,
+        });
+    };
+
+    const getCurrency = async () => {
+        const res = await api.get(`superadmin/get/currencies`);
+        setCurrency(res.data.data);
     };
 
     useEffect(() => {
         getOwner();
+        getCurrency();
     }, []);
 
     return (
@@ -118,7 +125,7 @@ const Edit = () => {
                 <Card shadow="md" borderRadius="2xl">
                     <CardHeader>
                         <Flex mb={4} justifyContent="space-between">
-                            <Heading size="md">{t("add_owner")}</Heading>
+                            <Heading size="md">{t("edit_owner")}</Heading>
                             <Button
                                 colorScheme="teal"
                                 as={ReactRouterLink}
@@ -149,7 +156,6 @@ const Edit = () => {
                                         placeholder={t("first_name")}
                                     />
                                 </FormControl>
-                            
 
                                 <FormControl isRequired>
                                     <FormLabel>{t("last_name")}</FormLabel>
@@ -159,6 +165,37 @@ const Edit = () => {
                                         })}
                                         type="text"
                                         placeholder={t("last_name")}
+                                    />
+                                </FormControl>
+
+                                <FormControl isRequired>
+                                    <FormLabel>{t("email")}</FormLabel>
+                                    <Input
+                                        {...register("email", {
+                                            required: true,
+                                        })}
+                                        type="email"
+                                        placeholder={t("email")}
+                                    />
+                                </FormControl>
+
+                                <FormControl>
+                                    <FormLabel>{t("password")}</FormLabel>
+                                    <Input
+                                        {...register("password")}
+                                        type="password"
+                                        placeholder={t("password")}
+                                    />
+                                </FormControl>
+
+                                <FormControl isRequired>
+                                    <FormLabel>{t("phone")}</FormLabel>
+                                    <Input
+                                        {...register("phone", {
+                                            required: true,
+                                        })}
+                                        type="number"
+                                        placeholder={t("phone")}
                                     />
                                 </FormControl>
 
@@ -173,63 +210,35 @@ const Edit = () => {
                                 </FormControl>
 
                                 <FormControl isRequired>
-                                    <FormLabel>{t("address")}</FormLabel>
-                                    <Input
-                                        {...register("address", {
+                                    <FormLabel>{t("currency")}</FormLabel>
+                                    <Select
+                                        placeholder="Select option"
+                                        {...register("currency_id", {
                                             required: true,
                                         })}
-                                        placeholder={t("address")}
-                                    />
+                                    >
+                                        {currencies.map((cur) => (
+                                            <option key={cur.id} value={cur.id}>
+                                                {cur.currency} {cur.symbol}
+                                            </option>
+                                        ))}
+                                    </Select>
+                                </FormControl>
+                                <FormControl mt={4} isRequired>
+                                    <FormLabel>{t("status")}</FormLabel>
+                                    <Select
+                                        {...register("status")}
+                                        defaultValue="active"
+                                    >
+                                        <option value="active">Active</option>
+                                        <option value="inactive">
+                                            Inactive
+                                        </option>
+                                    </Select>
                                 </FormControl>
                             </SimpleGrid>
 
-                            <SimpleGrid
-                                columns={{ base: 1, md: 2 }}
-                                spacing={6}
-                                mt={4}
-                            >
-                                <FormControl isRequired>
-                                    <FormLabel>{t("email")}</FormLabel>
-                                    <Input
-                                        {...register("email", {
-                                            required: true,
-                                        })}
-                                        type="email"
-                                        placeholder={t('email')}
-                                    />
-                                </FormControl>
 
-                                <FormControl isRequired>
-                                    <FormLabel>{t("phone")}</FormLabel>
-                                    <Input
-                                        {...register("phone", {
-                                            required: true,
-                                        })}
-                                        type="number"
-                                        placeholder={t('phone')}
-                                    />
-                                </FormControl>
-                            </SimpleGrid>
-                            
-                            <SimpleGrid
-                                columns={{ base: 1, md: 2 }}
-                                spacing={6}
-                                mt={4}
-                            >
-
-                            <FormControl mt={4} isRequired>
-                                <FormLabel>{t("status")}</FormLabel>
-                                <Select
-                                    {...register("is_active")}
-                                    defaultValue="active"
-                                >
-                                    <option value="active">Active</option>
-                                    <option value="inactive">Inactive</option>
-                                </Select>
-                            </FormControl>
-                            </SimpleGrid>
-
-                            
 
                             <HStack spacing={4} mt={6}>
                                 <Button

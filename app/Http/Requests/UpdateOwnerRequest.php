@@ -19,8 +19,8 @@ class UpdateOwnerRequest extends FormRequest
             'email'          => 'required',
             'phone'          => 'nullable|string|max:20',
             'business_name'  => 'required|string|max:150',
-            'address'        => 'nullable|string|max:255',
-            'is_active'      => 'nullable',
+            'currency_id'    => 'required',
+            'status'         => 'nullable',
         ];
     }
 }

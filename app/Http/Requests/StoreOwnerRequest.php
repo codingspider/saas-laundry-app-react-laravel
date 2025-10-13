@@ -26,12 +26,12 @@ class StoreOwnerRequest extends FormRequest
             'first_name' => 'required',
             'last_name' => 'required',
             'business_name' => 'required',
-            'address' => 'required',
+            'currency_id' => 'required',
             'email' => 'required',
             'phone' => 'required',
             'password' => 'required',
             'plan_id' => 'required',
-            'is_active' => 'required'
+            'status' => 'required'
         ];
     }
 
@@ -41,12 +41,12 @@ class StoreOwnerRequest extends FormRequest
             'first_name.required' => 'First name is required.',
             'last_name.required' => 'Last name is required.',
             'business_name.required' => 'Business name is required.',
-            'address.required' => 'Address is required.',
+            'currency_id.required' => 'Currency is required.',
             'email.required' => 'Email is required.',
             'phone.required' => 'Phone is required.',
             'password.required' => 'Password is required.',
             'plan_id.required' => 'Plan is required.',
-            'is_active.required' => 'Is Active is required.',
+            'status.required' => 'Status is required.',
         ];
     }
 }

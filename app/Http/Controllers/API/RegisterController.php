@@ -49,11 +49,16 @@ class RegisterController extends BaseController
     {
         if(Auth::attempt(['email' => $request->email, 'password' => $request->password])){ 
             $user = Auth::user(); 
+
+            if($user->status != 'active'){
+                return $this->sendError('Your account is inactive. Please contact administrator.', ['error'=>'Unauthorised']);
+            }
+
             $success['token'] =  $user->createToken('MyApp')->plainTextToken; 
             $success['name'] =  $user->name;
             $success['role'] =  $user->role;
 
-            $owner = $user->businessOwner;
+            $owner = $user->business;
             if($owner){
                 $business = $owner->business;
                 session()->put('business_id', $business ? $business->id : null);

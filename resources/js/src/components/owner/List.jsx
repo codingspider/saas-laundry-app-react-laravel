@@ -102,10 +102,14 @@ export default function List() {
     };
     const columns = [
         { header: "ID", accessorKey: "id"},
-        { header: "Name", accessorKey: "first_name"},
+        { header: "Name", accessorKey: "name"},
         { header: "email", accessorKey: "email"},
-        { header: "phone", accessorKey: "phone" },
-        { header: "Status", accessorKey: "is_active" },
+        {
+        header: "Phone",
+        accessorFn: row => row.business?.phone || "", 
+        },
+        { header: "Role", accessorKey: "role" },
+        { header: "Status", accessorKey: "status" },
         {
             header: "Actions",
             cell: ({ row }) => (

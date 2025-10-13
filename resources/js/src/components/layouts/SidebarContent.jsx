@@ -51,7 +51,7 @@ const SidebarContent = ({ onClose, ...rest }) => {
     const activeColor = "white";
     const hoverBg = useColorModeValue("teal.400", "teal.600");
     const subBg = useColorModeValue("gray.50", "gray.800");
-
+    const role = localStorage.getItem("role");
     const isActive = (path) => location.pathname === path;
 
     return (
@@ -80,26 +80,42 @@ const SidebarContent = ({ onClose, ...rest }) => {
                     onClick={onClose}
                 />
             </Flex>
-
-            {/* ----- Static links ----- */}
+            {role === "owner" && (
             <NavLink
-                to="/super/admin/dashboard"
+                to="/owner/dashboard"
                 icon={FcHome}
                 activeBg={activeBg}
                 activeColor={activeColor}
                 hoverBg={hoverBg}
-                active={isActive("/super/admin/dashboard")}
+                active={isActive("/owner/dashboard")}
                 label={t("dashboard")}
             />
-            <NavLink
-                to={PLAN_LIST_PATH}
-                icon={FcSalesPerformance}
-                activeBg={activeBg}
-                activeColor={activeColor}
-                hoverBg={hoverBg}
-                active={isActive(PLAN_LIST_PATH)}
-                label={t("subscription_plan")}
-            />
+            )}
+
+            {/* ----- Static links ----- */}
+            {role === "superadmin" && (
+                <>
+                    <NavLink
+                        to="/super/admin/dashboard"
+                        icon={FcHome}
+                        activeBg={activeBg}
+                        activeColor={activeColor}
+                        hoverBg={hoverBg}
+                        active={isActive("/super/admin/dashboard")}
+                        label={t("dashboard")}
+                    />
+                    <NavLink
+                        to={PLAN_LIST_PATH}
+                        icon={FcSalesPerformance}
+                        activeBg={activeBg}
+                        activeColor={activeColor}
+                        hoverBg={hoverBg}
+                        active={isActive(PLAN_LIST_PATH)}
+                        label={t("subscription_plan")}
+                    />
+                </>
+            )}
+            
             <NavLink
                 to="/super/admin/pos"
                 icon={FcShop}
@@ -166,16 +182,21 @@ const SidebarContent = ({ onClose, ...rest }) => {
                         label={t("user_list")}
                         small
                     />
-                    <NavLink
-                        to={OWNER_LIST}
-                        icon={null}
-                        activeBg={activeBg}
-                        activeColor={activeColor}
-                        hoverBg={hoverBg}
-                        active={isActive(OWNER_LIST)}
-                        label={t("owner_list")}
-                        small
-                    />
+
+                    {role === "superadmin" && (
+                        <>
+                            <NavLink
+                                to={OWNER_LIST}
+                                icon={null}
+                                activeBg={activeBg}
+                                activeColor={activeColor}
+                                hoverBg={hoverBg}
+                                active={isActive(OWNER_LIST)}
+                                label={t("owner_list")}
+                                small
+                            />
+                        </>
+                    )}
 
                     <NavLink
                         to="/super/admin/expense"

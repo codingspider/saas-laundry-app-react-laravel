@@ -34,6 +34,7 @@ const Create = () => {
     const toast = useToast();
     const navigate = useNavigate();
     const [plans, setPlan] = useState([]);
+    const [currencies, setCurrency] = useState([]);
 
     const onSubmit = async (data) => {
         setIsSubmitting(true);
@@ -76,9 +77,15 @@ const Create = () => {
         const res = await api.get(`superadmin/get/plans`);
         setPlan(res.data.data);
     };
+    
+    const getCurrency = async () => {
+        const res = await api.get(`superadmin/get/currencies`);
+        setCurrency(res.data.data);
+    };
 
     useEffect(() => {
         getPlan();
+        getCurrency();
     }, []);
 
     return (
@@ -155,32 +162,6 @@ const Create = () => {
                                 </FormControl>
 
                                 <FormControl isRequired>
-                                    <FormLabel>{t("business_name")}</FormLabel>
-                                    <Input
-                                        {...register("business_name", {
-                                            required: true,
-                                        })}
-                                        placeholder={t("business_name")}
-                                    />
-                                </FormControl>
-
-                                <FormControl isRequired>
-                                    <FormLabel>{t("address")}</FormLabel>
-                                    <Input
-                                        {...register("address", {
-                                            required: true,
-                                        })}
-                                        placeholder={t("address")}
-                                    />
-                                </FormControl>
-                            </SimpleGrid>
-
-                            <SimpleGrid
-                                columns={{ base: 1, md: 2 }}
-                                spacing={6}
-                                mt={4}
-                            >
-                                <FormControl isRequired>
                                     <FormLabel>{t("email")}</FormLabel>
                                     <Input
                                         {...register("email", {
@@ -198,16 +179,10 @@ const Create = () => {
                                             required: true,
                                         })}
                                         type="number"
-                                        placeholder={t("phone")}
+                                        placeholder={t('phone')}
                                     />
-                                </FormControl>
-                            </SimpleGrid>
+                                </FormControl> 
 
-                            <SimpleGrid
-                                columns={{ base: 1, md: 2 }}
-                                spacing={6}
-                                mt={4}
-                            >
                                 <FormControl isRequired>
                                     <FormLabel>{t("password")}</FormLabel>
                                     <Input
@@ -216,6 +191,53 @@ const Create = () => {
                                         })}
                                         type="password"
                                         placeholder={t("password")}
+                                    />
+                                </FormControl>
+
+                                
+                            </SimpleGrid>
+
+                            <SimpleGrid
+                                columns={{ base: 1, md: 2 }}
+                                spacing={6}
+                                mt={4}
+                            >
+                                
+
+                                <FormControl isRequired>
+                                    <FormLabel>{t("business_name")}</FormLabel>
+                                    <Input
+                                        {...register("business_name", {
+                                            required: true,
+                                        })}
+                                        placeholder={t("business_name")}
+                                    />
+                                </FormControl>
+
+                                <FormControl isRequired>
+                                    <FormLabel>{t("currency")}</FormLabel>
+                                    <Select
+                                        placeholder="Select option"
+                                        {...register("currency_id", {
+                                            required: true,
+                                        })}
+                                    >
+                                        {currencies.map((cur) => (
+                                            <option key={cur.id} value={cur.id}>
+                                                {cur.currency} {cur.symbol}
+                                            </option>
+                                        ))}
+                                    </Select>
+                                </FormControl>
+
+                                <FormControl isRequired>
+                                    <FormLabel>{t("start_date")}</FormLabel>
+                                    <Input
+                                        {...register("start_date", {
+                                            required: true,
+                                        })}
+                                        type="date"
+                                        placeholder={t("start_date")}
                                     />
                                 </FormControl>
 
@@ -244,7 +266,7 @@ const Create = () => {
                                 <FormControl mt={4} isRequired>
                                     <FormLabel>{t("status")}</FormLabel>
                                     <Select
-                                        {...register("is_active")}
+                                        {...register("status")}
                                         defaultValue="active"
                                     >
                                         <option value="active">Active</option>

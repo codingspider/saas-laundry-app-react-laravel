@@ -22,6 +22,7 @@ Route::middleware(['auth:sanctum'])->prefix('superadmin')->group(function () {
     Route::resource('plans', PlanController::class);
     Route::resource('owners', BusinessOwnerController::class);
     Route::get('get/plans', [BusinessOwnerController::class, 'getAllPlans']);
+    Route::get('get/currencies', [BusinessOwnerController::class, 'getAllCurrencies']);
 });
 
 

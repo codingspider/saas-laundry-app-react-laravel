@@ -77,6 +77,17 @@ class BusinessOwnerController extends BaseController
             return $this->sendError('Server Error.'.$e->getMessage());
         }
     }
+    
+    public function getAllCurrencies(Request $request)
+    {
+        try {
+            $plans = $this->service->getCurrency();
+            return $this->sendResponse($plans, 'Currency retrived successfully.');
+
+        } catch (\Exception $e) {
+            return $this->sendError('Server Error.'.$e->getMessage());
+        }
+    }
 
     /**
      * Store a new owner.
@@ -156,8 +167,16 @@ class BusinessOwnerController extends BaseController
     public function edit($id)
     {
         try {
-            $owner = BusinessOwner::with('business')->find($id);
-            return $this->sendResponse($owner, 'Owner retrived successfully.');
+            $user = User::with('business')->find($id);
+
+            if ($user) {
+                $nameParts = explode(' ', $user->name, 2);
+                $user->first_name = $nameParts[0] ?? '';
+                $user->last_name = $nameParts[1] ?? '';
+            }
+
+            return $this->sendResponse($user, 'Owner retrieved successfully.');
+
 
         } catch (\Exception $e) {
             return $this->sendError('Server Error.'.$e->getMessage());
@@ -193,11 +212,11 @@ class BusinessOwnerController extends BaseController
 
         try {
             // Find the existing owner
-            $owner = BusinessOwner::findOrFail($id);
-            $updatedOwner = $this->service->update($owner, $request->validated());
+            $user = User::findOrFail($id);
+            $updatedUser = $this->service->update($user, $request->validated());
             DB::commit();
 
-            return $this->sendResponse(['owner' => $updatedOwner], 'Owner updated successfully.');
+            return $this->sendResponse(['user' => $updatedUser], 'Owner updated successfully.');
         } catch (\Exception $e) {
             DB::rollBack();
             return $this->sendError('Server Error: ' . $e->getMessage(), 500);
@@ -222,10 +241,10 @@ class BusinessOwnerController extends BaseController
      *   "message": "plan not found."
      * }
      */
-    public function destroy(BusinessOwner $owner)
+    public function destroy(User $user)
     {
         try {
-            $this->service->delete($owner);
+            $this->service->delete($user);
             return $this->sendResponse([], 'Owner deleted successfully.');
         } catch (\Exception $e) {
             return $this->sendError('Server Error: ' . $e->getMessage(), 500);

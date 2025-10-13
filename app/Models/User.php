@@ -44,9 +44,9 @@ class User extends Authenticatable
     }
 
     // User owns many businesses
-    public function businesses(): HasMany
+    public function business()
     {
-        return $this->hasMany(Business::class);
+        return $this->hasOne(Business::class);
     }
 
     // User can work in many branches

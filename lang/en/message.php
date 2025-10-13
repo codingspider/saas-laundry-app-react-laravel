@@ -117,5 +117,7 @@ return [
     'business_name' => 'Business Name',
     'send_whatsapp_message' => 'Send whatsapp message',
     'send_email_notification' => 'Send email notification',
+    'currency' => 'Currency',
+    'start_date' => 'Start Date',
 
 ];

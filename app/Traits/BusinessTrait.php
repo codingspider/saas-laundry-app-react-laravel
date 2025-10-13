@@ -2,38 +2,26 @@
 
 namespace App\Traits;
 
-use App\Models\BusinessOwner;
-use App\Models\BusinessSetting;
+use Carbon\Carbon;
 use App\Models\Plan;
+use App\Models\Business;
 use App\Models\PlanSubscription;
 use Illuminate\Support\Facades\Hash;
-use Carbon\Carbon;
 
 trait BusinessTrait
 {
-    /**
-     * Create a new business owner record.
-     */
-    public function ownerCreate($user, array $data)
-    {
-        $business = $owner->businesses()->create([
-            'user_id' => $user->id,
-            'name' => 'TechZone Ltd.',
-            'industry' => 'IT Services',
-        ]);
-    }
 
     /**
      * Create a new business setting record.
      */
     public function businessCreate($owner, array $data)
     {
-        return BusinessSetting::create([
-            'owner_id'      => $owner->id,
-            'business_name' => $data['business_name'],
-            'email'         => $data['email'],
-            'phone'         => $data['phone'] ?? null,
-            'address'       => $data['address'] ?? null,
+        return Business::create([
+            'user_id'       => $owner->id,
+            'name'          => $data['business_name'],
+            'currency_id'   => $data['currency_id'],
+            'tax_number_1'  => $data['tax_number_1'] ?? "",
+            'phone'         => $data['phone'] ?? "",
         ]);
     }
 

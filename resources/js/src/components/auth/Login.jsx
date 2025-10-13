@@ -20,7 +20,7 @@ import {
 
 import { Link as ReactRouterLink } from 'react-router-dom';
 import { Link as ChakraLink } from '@chakra-ui/react';
-import { FORGOT } from '../../router';
+import { FORGOT, OWNER_BASE } from '../../router';
 import { loginUser } from '../../services/authService';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
@@ -45,6 +45,9 @@ export default function Login() {
           navigate(`${USER_BASE}/${DASHBOARD}`);
       } else if (storedToken && role === 'staff') {
           navigate(`${STAFF_BASE}/${DASHBOARD}`);
+      }
+      else if (storedToken && role === 'owner') {
+          navigate(`${OWNER_BASE}/${DASHBOARD}`);
       }
 
   }, [navigate]);
@@ -71,6 +74,8 @@ export default function Login() {
                 navigate(`${USER_BASE}/${DASHBOARD}`);
             } else if (res.data.token && res.data.role === 'staff') {
                 navigate(`${STAFF_BASE}/${DASHBOARD}`);
+            }else if (res.data.token && res.data.role === 'owner') {
+                navigate(`${OWNER_BASE}/${DASHBOARD}`);
             }
         } catch (err) {
             const errorMessage =
