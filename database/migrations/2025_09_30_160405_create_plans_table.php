@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('plan_name');
             $table->decimal('price', 10, 2)->default(0);
             $table->integer('duration')->default(30)->comment('in days');
-            $table->enum('billing_cycle', ['monthly', 'yearly'])->default('monthly');
+            $table->string('billing_cycle')->nullable();
             
             // Limits
             $table->integer('number_of_orders')->default(100);

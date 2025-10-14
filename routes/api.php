@@ -7,6 +7,7 @@ use App\Http\Controllers\API\PLanController;
 use App\Http\Controllers\API\UserController;
 use App\Http\Controllers\API\RegisterController;
 use App\Http\Controllers\API\BusinessOwnerController;
+use App\Http\Controllers\API\Owner\BusinessController;
 
 
 Route::controller(RegisterController::class)->group(function(){
@@ -17,12 +18,18 @@ Route::controller(RegisterController::class)->group(function(){
 });
 
 Route::middleware(['auth:sanctum'])->prefix('superadmin')->group(function () {
-    // Add more super admin routes here
     Route::resource('users', UserController::class);
     Route::resource('plans', PlanController::class);
     Route::resource('owners', BusinessOwnerController::class);
     Route::get('get/plans', [BusinessOwnerController::class, 'getAllPlans']);
     Route::get('get/currencies', [BusinessOwnerController::class, 'getAllCurrencies']);
+});
+
+Route::middleware(['auth:sanctum'])->prefix('owner')->group(function () {
+    Route::get('get/business/data', [BusinessController::class, 'index']);
+    Route::get('get/currencies', [BusinessController::class, 'getAllCurrencies']);
+    Route::get('get/countries', [BusinessController::class, 'getAllCountries']);
+    Route::post('save/business/setting', [BusinessController::class, 'saveBusinessSetting']);
 });
 
 

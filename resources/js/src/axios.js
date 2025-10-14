@@ -8,7 +8,6 @@ const api = axios.create({
 // Add a request interceptor to attach token
 api.interceptors.request.use(
   (config) => {
-    console.log("➡️ API Request:", config.method.toUpperCase(), config.url);
     const token = localStorage.getItem('auth_token');
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;

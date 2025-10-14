@@ -20,6 +20,7 @@ import PlanEdit from "./components/plan/PlanEdit";
 import OwnerList from "./components/owner/List";
 import OwnerCreate from "./components/owner/Create";
 import OwnerEdit from "./components/owner/Edit";
+import BusinessSetting from "./components/business/Setting";
 
 // ✅ Public Routes
 export const ROOT = "/";
@@ -39,6 +40,7 @@ export const DASHBOARD = "dashboard";
 export const MASTER_SETTING = `${SUPER_ADMIN_BASE}/settings`;
 export const DASHBOARD_PATH = `${SUPER_ADMIN_BASE}/dashboard`;
 export const OWNER_DASHBOARD_PATH = `${OWNER_BASE}/dashboard`;
+export const OWNER_BUSINESS_SETTING_PATH = `${OWNER_BASE}/business/settings`;
 
 
 export const SAVE_ORDER = `${SUPER_ADMIN_BASE}/save/order`;
@@ -202,6 +204,7 @@ const router = createBrowserRouter([
         errorElement: <ErrorPage />,
         children: [
         { path: DASHBOARD, element: <ProtectedRoute role="owner"><Dashboard /></ProtectedRoute> },
+        { path: OWNER_BUSINESS_SETTING_PATH, element: <ProtectedRoute role="owner"><BusinessSetting /></ProtectedRoute> },
         ],
     },
 

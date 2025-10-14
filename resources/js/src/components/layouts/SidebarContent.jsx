@@ -31,7 +31,7 @@ import {
 } from "@chakra-ui/react";
 import { useTranslation } from "react-i18next";
 import SaveOrder from "../order/SaveOrder";
-import { OWNER_LIST, PLAN_LIST_PATH, USER_LIST } from "../../router";
+import { OWNER_LIST, PLAN_LIST_PATH, USER_LIST, OWNER_BUSINESS_SETTING_PATH } from "../../router";
 
 const SidebarContent = ({ onClose, ...rest }) => {
     const { t } = useTranslation();
@@ -81,15 +81,15 @@ const SidebarContent = ({ onClose, ...rest }) => {
                 />
             </Flex>
             {role === "owner" && (
-            <NavLink
-                to="/owner/dashboard"
-                icon={FcHome}
-                activeBg={activeBg}
-                activeColor={activeColor}
-                hoverBg={hoverBg}
-                active={isActive("/owner/dashboard")}
-                label={t("dashboard")}
-            />
+                <NavLink
+                    to="/owner/dashboard"
+                    icon={FcHome}
+                    activeBg={activeBg}
+                    activeColor={activeColor}
+                    hoverBg={hoverBg}
+                    active={isActive("/owner/dashboard")}
+                    label={t("dashboard")}
+                />
             )}
 
             {/* ----- Static links ----- */}
@@ -115,7 +115,7 @@ const SidebarContent = ({ onClose, ...rest }) => {
                     />
                 </>
             )}
-            
+
             <NavLink
                 to="/super/admin/pos"
                 icon={FcShop}
@@ -172,17 +172,6 @@ const SidebarContent = ({ onClose, ...rest }) => {
                 animateOpacity
             >
                 <Box ml="8" mt="1" borderRadius="md">
-                    <NavLink
-                        to={USER_LIST}
-                        icon={null}
-                        activeBg={activeBg}
-                        activeColor={activeColor}
-                        hoverBg={hoverBg}
-                        active={isActive(USER_LIST)}
-                        label={t("user_list")}
-                        small
-                    />
-
                     {role === "superadmin" && (
                         <>
                             <NavLink
@@ -195,321 +184,364 @@ const SidebarContent = ({ onClose, ...rest }) => {
                                 label={t("owner_list")}
                                 small
                             />
+                            <NavLink
+                                to={USER_LIST}
+                                icon={null}
+                                activeBg={activeBg}
+                                activeColor={activeColor}
+                                hoverBg={hoverBg}
+                                active={isActive(USER_LIST)}
+                                label={t("user_list")}
+                                small
+                            />
                         </>
                     )}
 
-                    <NavLink
-                        to="/super/admin/expense"
-                        icon={null}
-                        activeBg={activeBg}
-                        activeColor={activeColor}
-                        hoverBg={hoverBg}
-                        active={isActive("/super/admin/expense")}
-                        label={t("staff_list")}
-                        small
-                    />
-                    <NavLink
-                        to="/super/admin/expense/create"
-                        icon={null}
-                        activeBg={activeBg}
-                        activeColor={activeColor}
-                        hoverBg={hoverBg}
-                        active={isActive("/super/admin/expense/create")}
-                        label={t("add_staff")}
-                        small
-                    />
+                    {role === "owner" && (
+                        <>
+                            <NavLink
+                                to="/super/admin/expense"
+                                icon={null}
+                                activeBg={activeBg}
+                                activeColor={activeColor}
+                                hoverBg={hoverBg}
+                                active={isActive("/super/admin/expense")}
+                                label={t("staff_list")}
+                                small
+                            />
+                            <NavLink
+                                to="/super/admin/expense/create"
+                                icon={null}
+                                activeBg={activeBg}
+                                activeColor={activeColor}
+                                hoverBg={hoverBg}
+                                active={isActive("/super/admin/expense/create")}
+                                label={t("add_staff")}
+                                small
+                            />
+                        </>
+                    )}
                 </Box>
             </Collapse>
 
-            {/* ----- Dropdown: Expense ----- */}
-            <DropdownHeader
-                label={t("expense")}
-                icon={FcMoneyTransfer}
-                isOpen={
-                    open.expense ||
-                    location.pathname.startsWith("/super/admin/expense")
-                }
-                onToggle={() => toggle("expense")}
-                hoverBg={hoverBg}
-            />
-            <Collapse
-                in={
-                    open.expense ||
-                    location.pathname.startsWith("/super/admin/expense")
-                }
-                animateOpacity
-            >
-                <Box ml="8" mt="1" borderRadius="md">
-                    <NavLink
-                        to="/super/admin/expense"
-                        icon={null}
-                        activeBg={activeBg}
-                        activeColor={activeColor}
+            {/* shop owner routes  */}
+            {role === "owner" && (
+                <>
+                    {/* ----- Dropdown: Expense ----- */}
+                    <DropdownHeader
+                        label={t("expense")}
+                        icon={FcMoneyTransfer}
+                        isOpen={
+                            open.expense ||
+                            location.pathname.startsWith("/super/admin/expense")
+                        }
+                        onToggle={() => toggle("expense")}
                         hoverBg={hoverBg}
-                        active={isActive("/super/admin/expense")}
-                        label={t("expense_head")}
-                        small
                     />
-                    <NavLink
-                        to="/super/admin/expense"
-                        icon={null}
-                        activeBg={activeBg}
-                        activeColor={activeColor}
-                        hoverBg={hoverBg}
-                        active={isActive("/super/admin/expense")}
-                        label={t("all_expense")}
-                        small
-                    />
-                    <NavLink
-                        to="/super/admin/expense/create"
-                        icon={null}
-                        activeBg={activeBg}
-                        activeColor={activeColor}
-                        hoverBg={hoverBg}
-                        active={isActive("/super/admin/expense/create")}
-                        label={t("add_expense")}
-                        small
-                    />
-                </Box>
-            </Collapse>
+                    <Collapse
+                        in={
+                            open.expense ||
+                            location.pathname.startsWith("/super/admin/expense")
+                        }
+                        animateOpacity
+                    >
+                        <Box ml="8" mt="1" borderRadius="md">
+                            <NavLink
+                                to="/super/admin/expense"
+                                icon={null}
+                                activeBg={activeBg}
+                                activeColor={activeColor}
+                                hoverBg={hoverBg}
+                                active={isActive("/super/admin/expense")}
+                                label={t("expense_head")}
+                                small
+                            />
+                            <NavLink
+                                to="/super/admin/expense"
+                                icon={null}
+                                activeBg={activeBg}
+                                activeColor={activeColor}
+                                hoverBg={hoverBg}
+                                active={isActive("/super/admin/expense")}
+                                label={t("all_expense")}
+                                small
+                            />
+                            <NavLink
+                                to="/super/admin/expense/create"
+                                icon={null}
+                                activeBg={activeBg}
+                                activeColor={activeColor}
+                                hoverBg={hoverBg}
+                                active={isActive("/super/admin/expense/create")}
+                                label={t("add_expense")}
+                                small
+                            />
+                        </Box>
+                    </Collapse>
 
-            {/* ----- Dropdown: Services ----- */}
-            <DropdownHeader
-                label={t("services")}
-                icon={FcServices}
-                isOpen={
-                    open.services ||
-                    location.pathname.startsWith("/super/admin/services")
-                }
-                onToggle={() => toggle("services")}
-                hoverBg={hoverBg}
-            />
-            <Collapse
-                in={
-                    open.services ||
-                    location.pathname.startsWith("/super/admin/services")
-                }
-                animateOpacity
-            >
-                <Box ml="8" mt="1" borderRadius="md">
-                    <NavLink
-                        to="/super/admin/services"
-                        icon={null}
-                        activeBg={activeBg}
-                        activeColor={activeColor}
+                    {/* ----- Dropdown: Services ----- */}
+                    <DropdownHeader
+                        label={t("services")}
+                        icon={FcServices}
+                        isOpen={
+                            open.services ||
+                            location.pathname.startsWith(
+                                "/super/admin/services"
+                            )
+                        }
+                        onToggle={() => toggle("services")}
                         hoverBg={hoverBg}
-                        active={isActive("/super/admin/services")}
-                        label={t("service_list")}
-                        small
                     />
-                    <NavLink
-                        to="/super/admin/services/create"
-                        icon={null}
-                        activeBg={activeBg}
-                        activeColor={activeColor}
-                        hoverBg={hoverBg}
-                        active={isActive("/super/admin/services/create")}
-                        label={t("add_service")}
-                        small
-                    />
-                </Box>
-            </Collapse>
+                    <Collapse
+                        in={
+                            open.services ||
+                            location.pathname.startsWith(
+                                "/super/admin/services"
+                            )
+                        }
+                        animateOpacity
+                    >
+                        <Box ml="8" mt="1" borderRadius="md">
+                            <NavLink
+                                to="/super/admin/services"
+                                icon={null}
+                                activeBg={activeBg}
+                                activeColor={activeColor}
+                                hoverBg={hoverBg}
+                                active={isActive("/super/admin/services")}
+                                label={t("service_list")}
+                                small
+                            />
+                            <NavLink
+                                to="/super/admin/services/create"
+                                icon={null}
+                                activeBg={activeBg}
+                                activeColor={activeColor}
+                                hoverBg={hoverBg}
+                                active={isActive(
+                                    "/super/admin/services/create"
+                                )}
+                                label={t("add_service")}
+                                small
+                            />
+                        </Box>
+                    </Collapse>
 
-            {/* ----- Dropdown: Payments ----- */}
-            <DropdownHeader
-                label={t("payments")}
-                icon={FcCurrencyExchange}
-                isOpen={
-                    open.payments ||
-                    location.pathname.startsWith("/super/admin/payments")
-                }
-                onToggle={() => toggle("payments")}
-                hoverBg={hoverBg}
-            />
-            <Collapse
-                in={
-                    open.payments ||
-                    location.pathname.startsWith("/super/admin/payments")
-                }
-                animateOpacity
-            >
-                <Box ml="8" mt="1" borderRadius="md">
-                    <NavLink
-                        to="/super/admin/payments"
-                        icon={null}
-                        activeBg={activeBg}
-                        activeColor={activeColor}
+                    {/* ----- Dropdown: Payments ----- */}
+                    <DropdownHeader
+                        label={t("payments")}
+                        icon={FcCurrencyExchange}
+                        isOpen={
+                            open.payments ||
+                            location.pathname.startsWith(
+                                "/super/admin/payments"
+                            )
+                        }
+                        onToggle={() => toggle("payments")}
                         hoverBg={hoverBg}
-                        active={isActive("/super/admin/payments")}
-                        label={t("payment_list")}
-                        small
                     />
-                    <NavLink
-                        to="/super/admin/payments/create"
-                        icon={null}
-                        activeBg={activeBg}
-                        activeColor={activeColor}
-                        hoverBg={hoverBg}
-                        active={isActive("/super/admin/payments/create")}
-                        label={t("add_payment")}
-                        small
-                    />
-                </Box>
-            </Collapse>
+                    <Collapse
+                        in={
+                            open.payments ||
+                            location.pathname.startsWith(
+                                "/super/admin/payments"
+                            )
+                        }
+                        animateOpacity
+                    >
+                        <Box ml="8" mt="1" borderRadius="md">
+                            <NavLink
+                                to="/super/admin/payments"
+                                icon={null}
+                                activeBg={activeBg}
+                                activeColor={activeColor}
+                                hoverBg={hoverBg}
+                                active={isActive("/super/admin/payments")}
+                                label={t("payment_list")}
+                                small
+                            />
+                            <NavLink
+                                to="/super/admin/payments/create"
+                                icon={null}
+                                activeBg={activeBg}
+                                activeColor={activeColor}
+                                hoverBg={hoverBg}
+                                active={isActive(
+                                    "/super/admin/payments/create"
+                                )}
+                                label={t("add_payment")}
+                                small
+                            />
+                        </Box>
+                    </Collapse>
 
-            {/* ----- Dropdown: Reports ----- */}
-            <DropdownHeader
-                label={t("reports")}
-                icon={FcBarChart}
-                isOpen={
-                    open.reports ||
-                    location.pathname.startsWith("/super/admin/reports")
-                }
-                onToggle={() => toggle("reports")}
-                hoverBg={hoverBg}
-            />
-            <Collapse
-                in={
-                    open.reports ||
-                    location.pathname.startsWith("/super/admin/reports")
-                }
-                animateOpacity
-            >
-                <Box ml="8" mt="1" borderRadius="md">
-                    <NavLink
-                        to="/super/admin/reports/sales"
-                        icon={null}
-                        activeBg={activeBg}
-                        activeColor={activeColor}
+                    {/* ----- Dropdown: Reports ----- */}
+                    <DropdownHeader
+                        label={t("reports")}
+                        icon={FcBarChart}
+                        isOpen={
+                            open.reports ||
+                            location.pathname.startsWith("/super/admin/reports")
+                        }
+                        onToggle={() => toggle("reports")}
                         hoverBg={hoverBg}
-                        active={isActive("/super/admin/reports/sales")}
-                        label={t("sales_report")}
-                        small
                     />
-                    <NavLink
-                        to="/super/admin/reports/expense"
-                        icon={null}
-                        activeBg={activeBg}
-                        activeColor={activeColor}
-                        hoverBg={hoverBg}
-                        active={isActive("/super/admin/reports/expense")}
-                        label={t("expense_report")}
-                        small
-                    />
-                </Box>
-            </Collapse>
+                    <Collapse
+                        in={
+                            open.reports ||
+                            location.pathname.startsWith("/super/admin/reports")
+                        }
+                        animateOpacity
+                    >
+                        <Box ml="8" mt="1" borderRadius="md">
+                            <NavLink
+                                to="/super/admin/reports/sales"
+                                icon={null}
+                                activeBg={activeBg}
+                                activeColor={activeColor}
+                                hoverBg={hoverBg}
+                                active={isActive("/super/admin/reports/sales")}
+                                label={t("sales_report")}
+                                small
+                            />
+                            <NavLink
+                                to="/super/admin/reports/expense"
+                                icon={null}
+                                activeBg={activeBg}
+                                activeColor={activeColor}
+                                hoverBg={hoverBg}
+                                active={isActive(
+                                    "/super/admin/reports/expense"
+                                )}
+                                label={t("expense_report")}
+                                small
+                            />
+                        </Box>
+                    </Collapse>
 
-            {/* ----- Dropdown: delivery boy ----- */}
-            <DropdownHeader
-                label={t("delivery_boy")}
-                icon={FcShipped}
-                isOpen={
-                    open.delivery ||
-                    location.pathname.startsWith("/super/admin/delivery/boy")
-                }
-                onToggle={() => toggle("delivery")}
-                hoverBg={hoverBg}
-            />
-            <Collapse
-                in={
-                    open.delivery ||
-                    location.pathname.startsWith("/super/admin/delivery/boy")
-                }
-                animateOpacity
-            >
-                <Box ml="8" mt="1" borderRadius="md">
-                    <NavLink
-                        to="/super/admin/tools/import"
-                        icon={null}
-                        activeBg={activeBg}
-                        activeColor={activeColor}
+                    {/* ----- Dropdown: delivery boy ----- */}
+                    <DropdownHeader
+                        label={t("delivery_boy")}
+                        icon={FcShipped}
+                        isOpen={
+                            open.delivery ||
+                            location.pathname.startsWith(
+                                "/super/admin/delivery/boy"
+                            )
+                        }
+                        onToggle={() => toggle("delivery")}
                         hoverBg={hoverBg}
-                        active={isActive("/super/admin/tools/import")}
-                        label="Import/Export"
-                        small
                     />
-                    <NavLink
-                        to="/super/admin/tools/logs"
-                        icon={null}
-                        activeBg={activeBg}
-                        activeColor={activeColor}
-                        hoverBg={hoverBg}
-                        active={isActive("/super/admin/tools/logs")}
-                        label="System Logs"
-                        small
-                    />
-                </Box>
-            </Collapse>
+                    <Collapse
+                        in={
+                            open.delivery ||
+                            location.pathname.startsWith(
+                                "/super/admin/delivery/boy"
+                            )
+                        }
+                        animateOpacity
+                    >
+                        <Box ml="8" mt="1" borderRadius="md">
+                            <NavLink
+                                to="/super/admin/tools/import"
+                                icon={null}
+                                activeBg={activeBg}
+                                activeColor={activeColor}
+                                hoverBg={hoverBg}
+                                active={isActive("/super/admin/tools/import")}
+                                label="Import/Export"
+                                small
+                            />
+                            <NavLink
+                                to="/super/admin/tools/logs"
+                                icon={null}
+                                activeBg={activeBg}
+                                activeColor={activeColor}
+                                hoverBg={hoverBg}
+                                active={isActive("/super/admin/tools/logs")}
+                                label="System Logs"
+                                small
+                            />
+                        </Box>
+                    </Collapse>
 
-            {/* ----- Dropdown: pickup order ----- */}
-            <DropdownHeader
-                label={t("pick_up")}
-                icon={FcReadingEbook}
-                isOpen={
-                    open.pickup ||
-                    location.pathname.startsWith("/super/admin/pickup/request")
-                }
-                onToggle={() => toggle("pickup")}
-                hoverBg={hoverBg}
-            />
-            <Collapse
-                in={
-                    open.pickup ||
-                    location.pathname.startsWith("/super/admin/pickup/request")
-                }
-                animateOpacity
-            >
-                <Box ml="8" mt="1" borderRadius="md">
-                    <NavLink
-                        to="/super/admin/tools/import"
-                        icon={null}
-                        activeBg={activeBg}
-                        activeColor={activeColor}
+                    {/* ----- Dropdown: pickup order ----- */}
+                    <DropdownHeader
+                        label={t("pick_up")}
+                        icon={FcReadingEbook}
+                        isOpen={
+                            open.pickup ||
+                            location.pathname.startsWith(
+                                "/super/admin/pickup/request"
+                            )
+                        }
+                        onToggle={() => toggle("pickup")}
                         hoverBg={hoverBg}
-                        active={isActive("/super/admin/tools/import")}
-                        label={t("pickup_request")}
-                        small
                     />
-                    <NavLink
-                        to="/super/admin/tools/logs"
-                        icon={null}
-                        activeBg={activeBg}
-                        activeColor={activeColor}
-                        hoverBg={hoverBg}
-                        active={isActive("/super/admin/tools/logs")}
-                        label="System Logs"
-                        small
-                    />
-                </Box>
-            </Collapse>
+                    <Collapse
+                        in={
+                            open.pickup ||
+                            location.pathname.startsWith(
+                                "/super/admin/pickup/request"
+                            )
+                        }
+                        animateOpacity
+                    >
+                        <Box ml="8" mt="1" borderRadius="md">
+                            <NavLink
+                                to="/super/admin/tools/import"
+                                icon={null}
+                                activeBg={activeBg}
+                                activeColor={activeColor}
+                                hoverBg={hoverBg}
+                                active={isActive("/super/admin/tools/import")}
+                                label={t("pickup_request")}
+                                small
+                            />
+                            <NavLink
+                                to="/super/admin/tools/logs"
+                                icon={null}
+                                activeBg={activeBg}
+                                activeColor={activeColor}
+                                hoverBg={hoverBg}
+                                active={isActive("/super/admin/tools/logs")}
+                                label="System Logs"
+                                small
+                            />
+                        </Box>
+                    </Collapse>
 
-            <NavLink
-                to="/super/admin/settings"
-                icon={FcSettings}
-                activeBg={activeBg}
-                activeColor={activeColor}
-                hoverBg={hoverBg}
-                active={isActive("/super/admin/settings")}
-                label="Settings"
-            />
-            <NavLink
-                to="/super/admin/backup"
-                icon={FcAddDatabase}
-                activeBg={activeBg}
-                activeColor={activeColor}
-                hoverBg={hoverBg}
-                active={isActive("/super/admin/backup")}
-                label={t("backup")}
-            />
-            <NavLink
-                to="/super/admin/login/history"
-                icon={FcMindMap}
-                activeBg={activeBg}
-                activeColor={activeColor}
-                hoverBg={hoverBg}
-                active={isActive("/super/admin/login/history")}
-                label={t("login_history")}
-            />
+                    <NavLink
+                        to={OWNER_BUSINESS_SETTING_PATH}
+                        icon={FcSettings}
+                        activeBg={activeBg}
+                        activeColor={activeColor}
+                        hoverBg={hoverBg}
+                        active={isActive(OWNER_BUSINESS_SETTING_PATH)}
+                        label={t("business_settings")}
+                    />
+                    <NavLink
+                        to="/super/admin/backup"
+                        icon={FcAddDatabase}
+                        activeBg={activeBg}
+                        activeColor={activeColor}
+                        hoverBg={hoverBg}
+                        active={isActive("/super/admin/backup")}
+                        label={t("backup")}
+                    />
+                    <NavLink
+                        to="/super/admin/login/history"
+                        icon={FcMindMap}
+                        activeBg={activeBg}
+                        activeColor={activeColor}
+                        hoverBg={hoverBg}
+                        active={isActive("/super/admin/login/history")}
+                        label={t("login_history")}
+                    />
+                </>
+            )}
+            {/* end shop owner routes  */}
+
             <NavLink
                 to="/super/admin/logout"
                 icon={FcAdvance}
